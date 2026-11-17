@@ -1,241 +1,83 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
-import Polaroid from "@/components/Polaroid";
 
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
 
+const bookingHref = "mailto:hello@danielakinsella.com?subject=Speaking%20inquiry";
+
 const stats = [
-  { value: "30", suffix: "yrs", text: "writing software, in Berlin and New York." },
-  { value: "0", suffix: "", text: "production disruptions replacing 20-year-old print systems at The Times." },
-  { value: "20", suffix: "M", text: "monthly readers served by the news platform I led at Patch." },
   { value: "600", suffix: "+", text: "engineers reached by the agentic engineering training I co-designed." },
+  { value: "5", suffix: "", text: "teams adopted the email-to-data platform I founded, in its first six months." },
+  { value: "0", suffix: "", text: "production disruptions replacing 20-year-old print systems at The Times." },
+  { value: "30", suffix: "yrs", text: "of software engineering, from web agencies to The New York Times." },
 ];
 
-type Chapter = {
-  id: string;
-  year: string;
-  title: ReactNode;
-  text: string;
-  photos: ReactNode;
-  flip?: boolean;
-};
-
-const chapters: Chapter[] = [
+const offers = [
   {
-    id: "berlin-1998",
-    year: "Berlin, 1998",
-    title: (
-      <>
-        One year. <span className="text-accent">Line by line.</span>
-      </>
-    ),
+    title: "A keynote for your event",
     text:
-      "I lasted one semester of computer science at TU Berlin. Nobody was welcoming, and the guys all acted like they already understood everything. So I did it myself: I bought programming books in English, which I could barely read, and copied the code out of them for almost a year. At the end of that year I had built a website.",
-    photos: (
-      <div className="relative">
-        <Polaroid src="/images/story/desk-1998.jpg" alt="My desk in Berlin in 1998, with a beige PC and CRT monitor" tilt={-3} />
-        <Polaroid
-          src="/images/story/homepage-1998.jpg"
-          alt="My first homepage from 1998, orange text on a black background"
-          aspect="16 / 9"
-          tilt={3}
-          className="w-2/3 absolute -bottom-10 -right-2 md:-right-8"
-          sizes="(max-width: 768px) 60vw, 28vw"
-        />
-      </div>
-    ),
+      "For conferences, company summits and all-hands with a mixed audience. I explain what is changing now that people outside engineering build their own software, and what a company has to do about it.",
+    fit: "Product, design, analytics and engineering in the same room.",
   },
   {
-    id: "pixelpark",
-    year: "Pixelpark, 1999–2001",
-    title: (
-      <>
-        &ldquo;I want to be <span className="text-accent">a coder.</span>&rdquo;
-      </>
-    ),
+    title: "A technical talk or live demo",
     text:
-      "I sent my website to Pixelpark, then the biggest web agency in Germany. The interviewer asked me one question: do you want to be a coder, or do you want to do design? Saying it out loud felt incredible. They hired me that day. The company listed at €15 a share, peaked at €336, and within two years the party was over. The internet did not go away.",
-    flip: true,
-    photos: (
-      <div className="relative">
-        <Polaroid src="/images/story/berlin-1999.jpg" alt="Me in my Berlin apartment in 1999" tilt={2} />
-        <Polaroid
-          src="/images/story/pixelpark-card-dev.jpg"
-          alt="My Pixelpark business card: Daniela Kirsch, IT Developer"
-          aspect="1.66 / 1"
-          tilt={-4}
-          className="w-3/5 absolute -bottom-10 -left-2 md:-left-8"
-          sizes="(max-width: 768px) 55vw, 24vw"
-        />
-      </div>
-    ),
+      "For engineering conferences and internal engineering events. Real architecture and real numbers from systems that run in production, with a live demo where it fits.",
+    fit: "Engineers, platform teams and engineering leaders.",
   },
   {
-    id: "helloplugin",
-    year: "HelloPlugin, 2007–2015",
-    title: (
-      <>
-        Eight years of <span className="text-accent">invisible work.</span>
-      </>
-    ),
+    title: "A hands-on workshop for your team",
     text:
-      "I co-founded a Berlin development shop and ran it for eight years with a team of eight engineers. We built for Mercedes-Benz, Adidas, Electronic Arts, Deutsche Telekom and Axel Springer, mostly behind agencies and often under NDA. I was managing director, salesperson, project planner and lead developer at the same time. My best work had someone else's name on it.",
-    photos: (
-      <div className="relative">
-        <Polaroid
-          src="/images/story/dotcom-crash.jpg"
-          alt="An emptied-out agency office after the dot-com crash"
-          tilt={-2}
-          className="w-4/5 mx-auto"
-        />
-      </div>
-    ),
+      "Your people build and run agents themselves. Based on the agentic engineering training I co-designed at The Times, and on my daily work helping people who are not engineers build their own tools.",
+    fit: "Engineering teams, and the analysts and operators who are starting to build.",
   },
-  {
-    id: "new-york",
-    year: "New York, 2015",
-    title: (
-      <>
-        39. New York. <span className="text-accent">Three suitcases.</span>
-      </>
-    ),
-    text:
-      "In September 2015 I came to New York on vacation. A photographer friend asked whether I could help name the people in his event photos, maybe with facial recognition. I said yes, yes, I can. Two months later I moved here with three suitcases and no network of my own to build NameFace, a Shazam for photos.",
-    flip: true,
-    photos: (
-      <div className="relative">
-        <Polaroid src="/images/story/three-suitcases.jpg" alt="Three suitcases on a wooden floor, everything I brought to New York" aspect="16 / 9" tilt={2} />
-        <Polaroid
-          src="/images/story/nameface-phone.jpg"
-          alt="NameFace running on a phone, identifying a face at an event"
-          aspect="3 / 4"
-          tilt={-5}
-          className="w-2/5 absolute -bottom-12 -left-2 md:-left-8"
-          sizes="(max-width: 768px) 40vw, 16vw"
-        />
-      </div>
-    ),
-  },
-  {
-    id: "nameface",
-    year: "NameFace, 2016",
-    title: (
-      <>
-        We built it. It worked. <span className="text-accent">And it still failed.</span>
-      </>
-    ),
-    text:
-      "We launched in Chelsea in January 2016 in front of five hundred people. No investor, no accelerator, no Y Combinator. Photographers used the product every day, and it never made money. I ended up in an apartment with five roommates, in debt and very alone. Being able to build something is not the same as building something that succeeds.",
-    photos: (
-      <div className="relative">
-        <Polaroid src="/images/story/nameface-party.jpg" alt="The NameFace launch party in Chelsea, January 2016" aspect="16 / 9" tilt={-2} />
-        <Polaroid
-          src="/images/story/nameface-daniela.jpg"
-          alt="Me in front of the NameFace step-and-repeat at the launch"
-          aspect="4 / 5"
-          tilt={4}
-          className="w-2/5 absolute -bottom-12 -right-2 md:-right-8"
-          sizes="(max-width: 768px) 40vw, 16vw"
-        />
-      </div>
-    ),
-  },
-  {
-    id: "photographer",
-    year: "2016–2018",
-    title: (
-      <>
-        So I became <span className="text-accent">a photographer.</span>
-      </>
-    ),
-    text:
-      "I turned the startup into an event photo agency and shot it myself: fashion-week front rows, galas, premieres. In 2018 I built an AI fashion-forecasting pilot with Nicole Miller, years before AI was every startup's pitch. I learned what to build by watching what people actually wanted.",
-    flip: true,
-    photos: (
-      <div className="relative">
-        <Polaroid src="/images/story/photographer.jpg" alt="Me holding a camera rig with a light at a camera store" aspect="4 / 5" tilt={2} className="w-4/5" />
-        <Polaroid
-          src="/images/story/cameras.jpg"
-          alt="My cameras and lenses laid out on a table"
-          aspect="1 / 1"
-          tilt={-4}
-          className="w-1/2 absolute -bottom-10 -right-2 md:-right-6"
-          sizes="(max-width: 768px) 45vw, 20vw"
-        />
-      </div>
-    ),
-  },
-  {
-    id: "patch",
-    year: "Patch, 2018–2023",
-    title: (
-      <>
-        Two jobs. <span className="text-accent">One company.</span>
-      </>
-    ),
-    text:
-      "At Patch I was tech lead for a hyperlocal news platform with more than 20 million monthly readers: TypeScript, Node.js, React and AWS serverless. I also wrote a weekly photo column there. Only one of the two jobs was public.",
-    photos: (
-      <div className="relative">
-        <Polaroid src="/images/story/patch.jpg" alt="Me in a Patch cap, pointing at the Patch office sign" aspect="4 / 5" tilt={-3} className="w-4/5 mx-auto" />
-      </div>
-    ),
-  },
-  {
-    id: "nyt",
-    year: "The New York Times, 2023–",
-    title: (
-      <>
-        My own <span className="text-accent">front door.</span>
-      </>
-    ),
-    text:
-      "I joined The Times to work on the systems behind the nightly print run and replaced undocumented 20-year-old systems with zero production disruption. Today I am on the AI Enablement team, which builds enterprise AI workflow automations. In August 2026, a week after turning 50, I was promoted to Principal Engineer.",
-    flip: true,
-    photos: (
-      <div className="relative">
-        <Polaroid src="/images/story/nyt-front-door.jpg" alt="Me waving in front of The New York Times building" aspect="4 / 5" tilt={2} className="w-4/5" />
-        <Polaroid
-          src="/images/story/then-and-now.jpg"
-          alt="Side by side: me in 2026 on stage with a microphone, and in 2015 in a studio portrait"
-          aspect="1 / 1"
-          tilt={-4}
-          className="w-1/2 absolute -bottom-10 -right-2 md:-right-6"
-          sizes="(max-width: 768px) 45vw, 20vw"
-        />
-      </div>
-    ),
-  },
-];
-
-const photographyStrip = [
-  { src: "/images/story/photo-lady-gaga.jpg", alt: "Lady Gaga at the National Board of Review awards" },
-  { src: "/images/story/photo-scarlett-johansson.jpg", alt: "Scarlett Johansson at the American Museum of Natural History gala" },
-  { src: "/images/story/photo-karlie-kloss.jpg", alt: "Karlie Kloss at the Berggruen Prize gala" },
-  { src: "/images/story/photo-queen-sofia.jpg", alt: "Queen Sofia of Spain" },
-  { src: "/images/story/photo-jon-bon-jovi.jpg", alt: "Jon Bon Jovi on a red carpet" },
-  { src: "/images/story/fashion-week-runway.jpg", alt: "A runway show from the front row at New York Fashion Week" },
-];
-
-const statements: ReactNode[] = [
-  <>
-    Don&rsquo;t ask AI to do the thing. <span className="text-accent">Ask it to build you the thing that does the thing.</span>
-  </>,
-  <>
-    AI makes building cheap. It doesn&rsquo;t make <span className="text-accent">knowing what to build</span> cheap.
-  </>,
-  <>
-    The code runs. <span className="text-accent">The problem is everything you didn&rsquo;t ask for.</span>
-  </>,
-  <>
-    Nobody rewrote it. <span className="text-accent">Somebody made it grown-up.</span>
-  </>,
 ];
 
 const talks = [
+  {
+    format: "Talk",
+    title: "Make it grown-up",
+    subtitle: "From a personal GitHub repo to a governed production system",
+    text:
+      "The tool somebody built on a Friday now runs every morning, and other people depend on it. I cover how to decide when a personal-use agent has to become an enterprise system, and what it needs by then: guardrails, staging, observability, cost governance and a named owner.",
+    audience: "Engineering leaders and platform teams",
+  },
+  {
+    format: "Live demo",
+    title: "What’s your workflow?",
+    subtitle: "An email-to-data platform in production",
+    text:
+      "I build the smallest version live, then show how the production platform runs on AWS Bedrock and AgentCore, and why it spread to five teams in six months.",
+    audience: "Engineers who want to ship their first agent",
+  },
+  {
+    format: "Talk",
+    title: "Modernizing 20-year-old systems with coding agents",
+    subtitle: "Zero production downtime, about six months",
+    text:
+      "How we replaced undocumented print production systems, including a third-party planner we had to reverse-engineer without source access, and how coding agents cut the timeline nearly in half.",
+    audience: "Teams sitting on legacy systems nobody wants to touch",
+  },
+  {
+    format: "Talk or workshop",
+    title: "Build the thing that does the thing",
+    subtitle: "Automation for people who are not engineers",
+    text:
+      "Don’t ask AI to do the thing. Ask it to build you the thing that does the thing. A practical session on turning a task you repeat every week into a tool that runs without you.",
+    audience: "Analysts, operations and business teams",
+  },
+];
+
+const appearances = [
+  {
+    event: "AWS re:Invent 2026, Las Vegas (AIM369, with AWS)",
+    date: "December 3, 2026",
+    format: "Upcoming",
+    title: "Automate your business processes with workflow agents on AgentCore",
+  },
   {
     event: "Invited talk",
     date: "October 21, 2026",
@@ -246,7 +88,7 @@ const talks = [
     event: "LDX3 New York, LeadDev",
     date: "September 15, 2026",
     format: "Live demo",
-    title: "What's your workflow? An email-to-data platform in production",
+    title: "What’s your workflow? An email-to-data platform in production",
   },
   {
     event: "The New York Times",
@@ -256,89 +98,92 @@ const talks = [
   },
 ];
 
-const topics = [
-  "Everyone is coding now: what happens when building software stops being exclusive",
-  "Make it grown-up: taking AI tools from a personal GitHub repo to a governed production system",
-  "Modernizing 20-year-old systems with coding agents and zero production downtime",
-  "Build the thing that does the thing: automation for people who are not engineers",
-  "Starting over: Berlin in 1999, New York at 39, Principal at 50",
+const teamOutcomes = [
+  {
+    title: "Agents and subagents, hands-on",
+    text:
+      "How to structure agent and subagent work, the part of our engineering-wide training that I own. People build and run agents themselves.",
+  },
+  {
+    title: "Guidelines your leadership can adopt",
+    text:
+      "I was among the first at The Times to test agentic coding, and co-authored the guidelines that informed leadership’s adoption decision.",
+  },
+  {
+    title: "A path from experiment to production",
+    text:
+      "Clear criteria for when a personal-use agent has to become an enterprise-maintained system, and the reference architectures to get it there.",
+  },
+  {
+    title: "Something that lasts after the day",
+    text:
+      "Reference architectures, reusable plugins and office hours, so the work continues once the workshop is over.",
+  },
 ];
 
-const experiences = [
+const work = [
   {
-    company: "The New York Times",
-    location: "New York, NY",
-    title: "Principal Engineer · AI Automation & Agentic Systems",
+    result: "Five teams in six months",
+    title: "Email-to-data platform",
+    text:
+      "I founded the platform on AWS Bedrock and AgentCore. It spread to five teams in six months, and one workflow surfaced 21% more items than the manual process.",
+  },
+  {
+    result: "Zero production disruption",
+    title: "Replacing 20-year-old print systems",
+    text:
+      "I led the replacement of undocumented systems behind the nightly print run: reverse-engineered a third-party planner with no source access, defined the architecture and wrote much of the code. Coding agents cut the timeline nearly in half. We delivered in about six months.",
+  },
+  {
+    result: "600+ engineers reached",
+    title: "Agentic engineering training and guidelines",
+    text:
+      "I co-authored the guidelines that informed leadership’s decision to adopt agentic coding, and co-designed the engineering-wide training, where I own agent and subagent architecture.",
+  },
+  {
+    result: "Every run audited and costed",
+    title: "Secure LLM access in CI",
+    text:
+      "A CI on-ramp for least-privilege, audit-trailed LLM access with per-run cost tracking. On top of it I operate agents for code review, issue resolution, documentation and self-healing dependency maintenance.",
+  },
+  {
+    result: "Governed by default",
+    title: "AI solution catalog",
+    text:
+      "A catalog of AI solutions with guardrails, staging, observability, cost governance and a clear ownership and maintenance model, hardened for security, least-privilege access and auditability.",
+  },
+];
+
+const career = [
+  {
     period: "Aug 2026 – Present",
-    description:
-      "Senior technical engineer for AI business automation in Enterprise Technology. I architect and operate production platforms that turn scattered AI experiments into safe, observable and maintainable enterprise systems, and I set the engineering standards for the discipline.",
-    highlights: [
-      "An AI solution catalog with guardrails, staging, observability, cost governance and a clear ownership and maintenance model, hardened for security, least-privilege access and auditability.",
-      "The technical standards and criteria for when a workflow must graduate from a personal-use agent to an enterprise-maintained system, plus the reference architectures and frameworks other engineers build on.",
-      "Applying agentic engineering to modernize critical legacy systems, packaged as reusable approaches other teams can adopt.",
-      "Growing engineers into agentic work through reference architectures, reusable plugins, office hours and hands-on training, and representing our engineering practice externally through talks and writing.",
-    ],
-  },
-  {
+    role: "Principal Engineer, AI Automation & Agentic Systems",
     company: "The New York Times",
-    location: "New York, NY",
-    title: "Staff Software Engineer · Co-Lead, Enterprise GenAI Initiative",
+    note: "Production platforms and engineering standards for enterprise AI automation.",
+  },
+  {
     period: "Dec 2023 – Aug 2026",
-    description:
-      "Enterprise Technology, supporting the systems behind the newspaper's nightly print production, and co-leading the Enterprise GenAI initiative.",
-    highlights: [
-      "Led replacement of 20+ year-old, undocumented print systems: reverse-engineered a third-party planner with no source access, defined architecture, and wrote much of the code. Coding agents cut the timeline nearly in half; delivered in about six months with zero production disruption.",
-      "Founded the email-to-data platform on AWS Bedrock and AgentCore; it spread to five teams in six months, and one newsroom workflow surfaced 21% more items than the manual process.",
-      "Among the first to test agentic coding; co-authored the guidelines that informed leadership's adoption decision; co-designed engineering-wide agentic training, owning agent and subagent architecture.",
-      "Built a secure CI on-ramp for least-privilege, audit-trailed LLM access with per-run cost tracking, and operated agents for code review, issue resolution, documentation and self-healing dependency maintenance.",
-    ],
+    role: "Staff Software Engineer, Co-Lead of the Enterprise GenAI Initiative",
+    company: "The New York Times",
+    note: "Enterprise Technology, supporting the systems behind the newspaper’s nightly print production.",
   },
   {
+    period: "2018 – 2023",
+    role: "Tech Lead & Senior Software Engineer",
     company: "Patch.com",
-    location: "New York, NY",
-    title: "Tech Lead & Senior Software Engineer",
-    period: "May 2018 – Dec 2023",
-    description:
-      "Tech lead and full-stack senior engineer for a news platform serving 20+ million monthly users with hyper-local news across the United States.",
-    highlights: [
-      "Engineered core services using TypeScript, Node.js, React, PHP and shell scripting.",
-      "Architected concurrent job queues with AWS SQS, Lambda, SNS, EventBridge and Step Functions.",
-      "Built backend caching with Fastly for top Google PageSpeed Insights scores; mentored engineers and ran technical workshops.",
-    ],
+    note: "A news platform serving 20+ million monthly users, on TypeScript, Node.js, React and AWS serverless.",
   },
   {
-    company: "NameFace",
-    location: "New York, NY",
-    title: "Co-Founder & Senior Software Engineer",
-    period: "2015 – 2018",
-    description:
-      "A facial recognition platform for news and event photographers to identify personalities in their photos.",
-    highlights: [
-      "Built the recognition, upload, naming and metadata workflows; hired a team of four; pitched investors and handled customer acquisition.",
-    ],
+    period: "2007 – 2018",
+    role: "Founder and lead developer",
+    company: "HelloPlugin, Berlin, and NameFace, New York",
+    note: "An eight-engineer web shop building for Mercedes-Benz, Adidas, Electronic Arts and Deutsche Telekom, then a facial-recognition startup.",
   },
   {
-    company: "HelloPlugin GmbH",
-    location: "Berlin, Germany",
-    title: "Co-Founder, Managing Director & Lead Developer",
-    period: "2007 – 2015",
-    description:
-      "A Berlin web engineering shop building for global brands and agencies: PHP and JavaScript applications, Drupal and WordPress, responsive web.",
-    highlights: [
-      "Clients and agency partners included Mercedes-Benz, Smart, Adidas, Electronic Arts, MTV, Deutsche Telekom, BBDO, Axel Springer and Bayer.",
-      "Recruited and mentored a team of eight engineers while remaining hands-on as lead developer.",
-    ],
-  },
-  {
-    company: "Earlier career",
-    location: "Berlin & Essen, Germany",
-    title: "Director of PM, Technical PM, Senior Engineer",
     period: "1999 – 2007",
-    description: "Pixelpark, freelance, GFKL Financial Services and GameDuell.",
-    highlights: [
-      "GameDuell: Director of Project Management, scaling the team from 10 to 30+ engineers, including an offshore team in Thailand.",
-      "GFKL Financial Services: Technical Product Manager with distributed teams in Lithuania and Armenia.",
-    ],
+    role: "Engineering and product leadership",
+    company: "Pixelpark, GFKL Financial Services, GameDuell",
+    note: "Including Director of Project Management at GameDuell, scaling the team from 10 to 30+ engineers.",
   },
 ];
 
@@ -349,13 +194,13 @@ const skillCategories = [
   { title: "Infrastructure & CI/CD", skills: ["Terraform", "GitHub Actions", "HashiCorp Vault", "Fastly", "CloudWatch", "Datadog"] },
 ];
 
-const familyPhotos = [
-  { src: "/images/story/family-keith.jpg", alt: "Keith and me", span: "row-span-2" },
-  { src: "/images/story/family-rasmus.jpg", alt: "Rasmus, our Lagotto Romagnolo" },
-  { src: "/images/story/family-mojo.jpg", alt: "Mojo the gray tabby and me" },
-  { src: "/images/story/family-fred.jpg", alt: "Fred the Maine Coon on the rooftop", span: "row-span-2" },
-  { src: "/images/story/family-cat-toys.jpg", alt: "One of our cats surrounded by plush toys" },
-  { src: "/images/story/cat-ring-2.jpg", alt: "Mojo peering through a ring light" },
+const shortBio =
+  "Daniela Kinsella is a Principal Engineer at The New York Times, where she works on AI automation and agentic systems on the AI Enablement team. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has almost 30 years of software engineering experience and speaks about how AI is changing who builds software.";
+
+const organizerFacts = [
+  { label: "Formats", value: "Keynotes, conference talks, internal engineering events and hands-on workshops." },
+  { label: "Languages", value: "English and German." },
+  { label: "Based in", value: "Jersey City, NJ, in the New York area." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -367,19 +212,6 @@ function SectionHeading({ eyebrow, id, children, className = "" }: { eyebrow: st
     <div className={className}>
       <p className="eyebrow mb-4">{eyebrow}</p>
       <h2 id={id} className="text-3xl sm:text-4xl md:text-5xl font-black leading-[1.08] tracking-tight max-w-4xl">{children}</h2>
-    </div>
-  );
-}
-
-function ChapterBlock({ chapter }: { chapter: Chapter }) {
-  return (
-    <div id={chapter.id} className="grid md:grid-cols-2 gap-12 md:gap-16 items-center scroll-mt-24">
-      <div className={`pb-12 md:pb-0 ${chapter.flip ? "md:order-2" : ""}`}>{chapter.photos}</div>
-      <div className={chapter.flip ? "md:order-1" : ""}>
-        <p className="eyebrow mb-4">{chapter.year}</p>
-        <h3 className="text-3xl md:text-4xl font-black leading-[1.1] tracking-tight mb-5">{chapter.title}</h3>
-        <p className="text-muted text-lg leading-relaxed font-medium">{chapter.text}</p>
-      </div>
     </div>
   );
 }
@@ -397,7 +229,7 @@ const personJsonLd = {
   image: "https://danielakinsella.com/images/story/portrait.jpg",
   jobTitle: "Principal Engineer",
   description:
-    "Principal Engineer at The New York Times on the AI Enablement team, building enterprise AI workflow automations. Keynote and conference speaker on how AI is changing who builds software.",
+    "Principal Engineer at The New York Times on the AI Enablement team. Keynote speaker and workshop lead on agentic engineering, enterprise AI automation and how AI is changing who builds software.",
   email: "mailto:hello@danielakinsella.com",
   worksFor: {
     "@type": "Organization",
@@ -410,15 +242,16 @@ const personJsonLd = {
     addressRegion: "NJ",
     addressCountry: "US",
   },
-  nationality: "German",
   knowsLanguage: ["en", "de"],
   knowsAbout: [
     "AI enablement",
+    "Agentic engineering",
     "Agentic systems",
     "AI workflow automation",
+    "AI governance",
     "Legacy system modernization",
     "AWS serverless architecture",
-    "Software engineering leadership",
+    "Engineering team enablement",
     "Public speaking",
   ],
   sameAs: [
@@ -434,7 +267,8 @@ const websiteJsonLd = {
   "@id": "https://danielakinsella.com/#website",
   url: "https://danielakinsella.com",
   name: "Daniela Kinsella",
-  description: "Principal Engineer at The New York Times. Speaker on how AI is changing who builds.",
+  description:
+    "Keynotes, technical talks and hands-on workshops on agentic engineering and enterprise AI, by a Principal Engineer at The New York Times.",
   inLanguage: "en-US",
   about: { "@id": "https://danielakinsella.com/#person" },
 };
@@ -462,22 +296,22 @@ export default function Home() {
               Everyone is coding now. <span className="text-accent">I help make it grown-up.</span>
             </h1>
             <p className="text-lg md:text-xl text-muted font-medium leading-relaxed max-w-xl mb-9">
-              I&rsquo;m Daniela Kinsella. I&rsquo;ve been writing software for almost 30 years, in Berlin and New York.
-              On the AI Enablement team at The New York Times I help the people who understand the work build their own
-              tools, and I make sure those tools are stable, observable, secure and governed.
+              I&rsquo;m Daniela Kinsella. I give keynotes and technical talks, and I run hands-on workshops that get teams
+              building with AI agents. Everything I teach comes from systems I run in production on the AI Enablement
+              team at The New York Times.
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="#speaking"
+                href={bookingHref}
                 className="inline-flex items-center px-6 py-3 rounded-full bg-accent text-ink font-bold hover:bg-white transition-colors"
               >
-                Invite me to speak
+                Book me for your event
               </a>
               <a
-                href="#story"
+                href="#talks"
                 className="inline-flex items-center px-6 py-3 rounded-full border-2 border-white/25 text-white font-bold hover:border-accent hover:text-accent transition-colors"
               >
-                Read my story
+                See the talks
               </a>
             </div>
           </div>
@@ -494,14 +328,14 @@ export default function Home() {
             </div>
             <div className="absolute -bottom-4 -left-4 bg-paper text-ink px-4 py-2 rounded-sm shadow-xl">
               <p className="font-black leading-tight">Daniela Kinsella</p>
-              <p className="text-xs text-panel font-semibold">Jersey City, NJ · Berlin, Germany</p>
+              <p className="text-xs text-panel font-semibold">Keynotes, talks and workshops</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="border-y border-white/10">
+      {/* Proof */}
+      <section aria-label="Results" className="border-y border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
           {stats.map((s) => (
             <div key={s.text}>
@@ -515,203 +349,225 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Story */}
-      <section id="story" aria-labelledby="story-heading" className="py-24 md:py-32 scroll-mt-16">
+      {/* What I can do for you */}
+      <section id="offer" aria-labelledby="offer-heading" className="py-24 md:py-32 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
-          <SectionHeading eyebrow="My story" id="story-heading" className="mb-6">
-            I didn&rsquo;t go to college. I&rsquo;m an immigrant. I came to this country at 39 to build a startup that cost me everything.{" "}
-            <span className="text-accent">So I know a little bit about starting over.</span>
+          <SectionHeading eyebrow="What I can do for you" id="offer-heading" className="mb-14">
+            For your event, your engineers, <span className="text-accent">and the people who just started building.</span>
           </SectionHeading>
-          <p className="text-muted text-lg font-medium max-w-2xl mb-20 md:mb-28">
-            The rules changed and nobody told us. That is what a lot of us feel about AI right now. It&rsquo;s also the story of my
-            whole career.
-          </p>
 
-          <div className="space-y-24 md:space-y-36">
-            {chapters.slice(0, 6).map((c) => (
-              <ChapterBlock key={c.id} chapter={c} />
+          <ul className="border-t border-white/15">
+            {offers.map((o) => (
+              <li key={o.title} className="border-b border-white/15 py-9 md:py-11 grid md:grid-cols-[0.9fr_1.1fr] gap-4 md:gap-16">
+                <h3 className="text-2xl md:text-3xl font-black leading-[1.12] tracking-tight">{o.title}</h3>
+                <div>
+                  <p className="text-lg text-muted font-medium leading-relaxed max-w-xl">{o.text}</p>
+                  <p className="mt-4 font-semibold max-w-xl">
+                    <span className="text-accent">Works well for: </span>
+                    {o.fit}
+                  </p>
+                </div>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
 
-            {/* Photography strip */}
-            <div className="-mx-6 md:mx-0">
-              <div className="flex gap-3 overflow-x-auto px-6 md:px-0 md:grid md:grid-cols-6 pb-2">
-                {photographyStrip.map((p) => (
-                  <div key={p.src} className="relative shrink-0 w-44 md:w-auto aspect-[3/4] overflow-hidden rounded-sm bg-panel">
-                    <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 176px, 16vw" className="object-cover" />
-                  </div>
-                ))}
-              </div>
-              <p className="px-6 md:px-0 mt-4 text-sm font-semibold text-dim">
-                Front row at Fashion Week, with a camera. A few of the people I photographed between 2016 and 2020.
+      {/* Talks */}
+      <section id="talks" aria-labelledby="talks-heading" className="py-24 md:py-32 bg-panel scroll-mt-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <SectionHeading eyebrow="Talks" id="talks-heading" className="mb-14">
+            What I talk about.
+          </SectionHeading>
+
+          {/* Signature keynote */}
+          <article className="bg-paper text-ink rounded-sm p-8 md:p-12 grid md:grid-cols-[1.35fr_0.65fr] gap-10 md:gap-16">
+            <div>
+              <p className="font-extrabold mb-3">Keynote</p>
+              <h3 className="text-3xl md:text-5xl font-black leading-[1.05] tracking-tight mb-2">Everyone is coding now!</h3>
+              <p className="text-xl md:text-2xl font-black text-panel-light leading-tight mb-7">How AI is changing who builds</p>
+              <p className="text-lg text-panel font-medium leading-relaxed max-w-xl mb-4">
+                An editor at The Times, not an engineer, built a tool with AI. And it worked. This now happens all the time:
+                marketing, finance, product and design teams are coding. Until now, if you had an idea for a tool, you needed
+                an engineer. Not anymore.
+              </p>
+              <p className="text-lg text-panel font-medium leading-relaxed max-w-xl">
+                This keynote is about what happens to a company when building software stops being exclusive: what to
+                encourage, what to worry about, and who makes the result safe to depend on. I tell it through my own career,
+                which has been through this kind of shift before.
               </p>
             </div>
+            <dl className="md:border-l md:border-ink/15 md:pl-10 space-y-6 self-center">
+              <div>
+                <dt className="text-sm font-extrabold text-panel-light mb-1">Who it&rsquo;s for</dt>
+                <dd className="font-bold leading-snug">Mixed audiences: product, design, analytics and engineering.</dd>
+              </div>
+              <div>
+                <dt className="text-sm font-extrabold text-panel-light mb-1">What people take away</dt>
+                <dd className="font-bold leading-snug">Who gets to build changed. Security and governance didn&rsquo;t.</dd>
+              </div>
+              <div>
+                <dt className="text-sm font-extrabold text-panel-light mb-1">Last given</dt>
+                <dd className="font-bold leading-snug">Invited keynote, October 2026.</dd>
+              </div>
+            </dl>
+          </article>
 
-            {chapters.slice(6).map((c) => (
-              <ChapterBlock key={c.id} chapter={c} />
+          {/* More talks */}
+          <div className="mt-6 grid md:grid-cols-2 gap-x-16">
+            {talks.map((t) => (
+              <article key={t.title} className="border-b border-white/15 py-9">
+                <p className="text-accent font-bold text-sm mb-3">{t.format}</p>
+                <h3 className="text-2xl font-black leading-[1.15] tracking-tight">{t.title}</h3>
+                <p className="text-muted font-bold mb-4">{t.subtitle}</p>
+                <p className="text-muted font-medium leading-relaxed mb-4">{t.text}</p>
+                <p className="text-sm font-semibold">
+                  <span className="text-dim">For: </span>
+                  {t.audience}
+                </p>
+              </article>
             ))}
           </div>
-        </div>
 
-        {/* Full-bleed skyline */}
-        <div className="relative mt-24 md:mt-32 h-[60vh] min-h-[380px]">
-          <Image src="/images/story/skyline.jpg" alt="Lower Manhattan skyline at dusk" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
-          <div className="absolute inset-0 flex items-end">
-            <div className="max-w-6xl mx-auto px-6 pb-14 w-full">
-              <p className="caption-pill text-2xl md:text-4xl font-black">I made it in New York.</p>
-              <p className="mt-4 text-muted font-semibold max-w-xl">
-                Ten years ago I had nothing in this country. Today I own an apartment in Jersey City, I&rsquo;m married, and I was
-                promoted to Principal Engineer at 50.
+          {/* Appearances */}
+          <div className="mt-16 grid md:grid-cols-[0.9fr_1.1fr] gap-6 md:gap-16">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-black leading-[1.12] tracking-tight mb-4">Recent and upcoming</h3>
+              <p className="text-muted font-medium leading-relaxed max-w-sm">
+                Have a topic that isn&rsquo;t listed? If it is about agents in production, governance or enabling a team,
+                I can probably build the talk for your audience.
               </p>
             </div>
+            <ul className="divide-y divide-white/15 border-y border-white/15">
+              {appearances.map((a) => (
+                <li key={a.event} className="py-5 grid sm:grid-cols-[1fr_auto] gap-2 sm:gap-8">
+                  <div>
+                    <p className="font-black text-lg leading-snug">{a.title}</p>
+                    <p className="text-muted font-semibold">{a.event}</p>
+                  </div>
+                  <div className="sm:text-right">
+                    <p className="text-accent font-bold text-sm">{a.format}</p>
+                    <p className="text-muted font-semibold text-sm">{a.date}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Now */}
-      <section id="now" aria-labelledby="now-heading" className="py-24 md:py-32 bg-panel scroll-mt-16">
+      {/* Team enablement */}
+      <section id="workshops" aria-labelledby="workshops-heading" className="py-24 md:py-32 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
-          <SectionHeading eyebrow="What I do now" id="now-heading" className="mb-6">
-            Who gets to build changed. <span className="text-accent">Security and governance didn&rsquo;t.</span>
+          <SectionHeading eyebrow="Workshops and team enablement" id="workshops-heading" className="mb-6">
+            First everyone builds. <span className="text-accent">Then somebody has to make it grown-up.</span>
           </SectionHeading>
-          <p className="text-muted text-lg font-medium max-w-2xl mb-14">
-            Every day someone who is not an engineer shows me a tool they built with AI. A homepage tracker. An inbox triage
-            agent. Something that already runs every morning from their own GitHub repository. My job is to help them make it
-            official.
+          <p className="text-muted text-lg font-medium leading-relaxed max-w-2xl mb-14">
+            At The Times I help the people who understand the work build their own tools, and I make sure those tools
+            are stable, observable, secure and governed. A workshop with me covers both halves, for engineers and for
+            the people around them.
           </p>
 
           <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-stretch mb-16">
             <div className="bg-paper text-ink p-8 rounded-sm">
-              <p className="text-accent text-4xl font-black mb-6" style={{ color: "#00b8ae" }}>
+              <p className="text-4xl font-black mb-6" style={{ color: "#00b8ae" }}>
                 1
               </p>
               <p className="text-2xl font-black mb-1">Explore</p>
               <p className="text-panel font-semibold">Everyone builds. Fast, cheap, messy, and often exactly right.</p>
             </div>
-            <div className="hidden md:flex items-center justify-center text-accent">
+            <div className="hidden md:flex items-center justify-center text-accent" aria-hidden="true">
               <svg className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 12h16m0 0l-6-6m6 6l-6 6" />
               </svg>
             </div>
-            <div className="bg-ink text-white p-8 rounded-sm border border-white/10">
+            <div className="bg-panel text-white p-8 rounded-sm">
               <p className="text-accent text-4xl font-black mb-6">2</p>
               <p className="text-2xl font-black mb-1">Make it grown-up</p>
               <p className="text-muted font-semibold">Stable. Observable. Secure. Governed. Somebody still has to carry the pager.</p>
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
-            {statements.map((s, i) => (
-              <div key={i} className="bg-ink border border-white/10 rounded-sm p-8 md:p-10">
-                <p className="text-2xl md:text-3xl font-black leading-[1.15] tracking-tight">{s}</p>
+          <h3 className="text-2xl md:text-3xl font-black leading-[1.12] tracking-tight mb-2">What I bring to your team</h3>
+          <div className="grid md:grid-cols-2 gap-x-16">
+            {teamOutcomes.map((o) => (
+              <div key={o.title} className="border-b border-white/15 py-7">
+                <p className="text-xl font-black leading-snug mb-2">{o.title}</p>
+                <p className="text-muted font-medium leading-relaxed">{o.text}</p>
               </div>
             ))}
           </div>
+
+          <a
+            href="mailto:hello@danielakinsella.com?subject=Workshop%20inquiry"
+            className="mt-12 inline-flex items-center px-6 py-3 rounded-full bg-accent text-ink font-bold hover:bg-white transition-colors"
+          >
+            Ask about a workshop
+          </a>
         </div>
       </section>
 
-      {/* Speaking */}
-      <section id="speaking" aria-labelledby="speaking-heading" className="py-24 md:py-32 scroll-mt-16">
+      {/* Technical work */}
+      <section id="work" aria-labelledby="work-heading" className="py-24 md:py-32 bg-panel scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
-          <SectionHeading eyebrow="Speaking" id="speaking-heading" className="mb-14">
-            Everyone is coding now! <span className="text-muted">How AI is changing who builds.</span>
+          <SectionHeading eyebrow="Technical work" id="work-heading" className="mb-6">
+            I talk about what I run in production.
           </SectionHeading>
+          <p className="text-muted text-lg font-medium leading-relaxed max-w-2xl mb-14">
+            Every talk and workshop above comes out of this work at The New York Times.
+          </p>
 
-          <div className="grid md:grid-cols-[1.2fr_0.8fr] gap-10 md:gap-16">
-            <div>
-              <p className="text-lg text-muted font-medium leading-relaxed mb-6">
-                A few months ago an editor at The Times, not an engineer, built a tool with AI. And it worked. This now happens all
-                the time. Marketing, finance, product and design teams are coding. Until now, if you had an idea for a tool, you
-                needed an engineer. Not anymore.
-              </p>
-              <p className="text-lg text-muted font-medium leading-relaxed mb-10">
-                This talk is my answer to what happens when building software is not exclusive anymore, taken from my own life and
-                from what I see every day on the AI enablement team. It&rsquo;s a personal talk, and a hopeful one: East Berlin in
-                the nineties, the dot-com crash, New York at 39, and why I&rsquo;m not scared of this moment. Mostly.
-              </p>
-
-              <p className="eyebrow mb-4">Talks</p>
-              <ul className="divide-y divide-white/10 border-y border-white/10 mb-10">
-                {talks.map((t) => (
-                  <li key={t.event} className="py-5 grid sm:grid-cols-[1fr_auto] gap-2 sm:gap-8">
-                    <div>
-                      <p className="font-black text-lg leading-snug">{t.title}</p>
-                      <p className="text-muted font-semibold">{t.event}</p>
-                    </div>
-                    <div className="sm:text-right">
-                      <p className="text-accent font-bold text-sm">{t.format}</p>
-                      <p className="text-dim font-semibold text-sm">{t.date}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="mailto:hello@danielakinsella.com?subject=Speaking%20invitation"
-                className="inline-flex items-center px-6 py-3 rounded-full bg-accent text-ink font-bold hover:bg-white transition-colors"
-              >
-                Invite me to speak
-              </a>
-            </div>
-
-            <div className="bg-panel rounded-sm p-8">
-              <p className="eyebrow mb-5">Topics I talk about</p>
-              <ul className="space-y-4">
-                {topics.map((topic) => (
-                  <li key={topic} className="flex gap-3 font-semibold leading-snug">
-                    <span className="mt-2.5 w-4 h-0.5 bg-accent shrink-0" />
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 pt-6 border-t border-white/10 text-sm text-muted font-semibold">
-                Keynotes, conference talks, internal engineering events and hands-on workshops. English or German.
-              </div>
-            </div>
-          </div>
+          <ul className="border-t border-white/15">
+            {work.map((w) => (
+              <li key={w.title} className="border-b border-white/15 py-9 grid md:grid-cols-[0.75fr_1.25fr] gap-3 md:gap-16">
+                <p className="text-2xl md:text-3xl font-black text-accent leading-[1.12] tracking-tight">{w.result}</p>
+                <div>
+                  <h3 className="text-xl font-black leading-snug mb-2">{w.title}</h3>
+                  <p className="text-muted font-medium leading-relaxed max-w-xl">{w.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Experience */}
-      <section id="experience" aria-labelledby="experience-heading" className="py-24 md:py-32 bg-panel scroll-mt-16">
+      <section id="experience" aria-labelledby="experience-heading" className="py-24 md:py-32 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="Experience" id="experience-heading" className="mb-14">
-            Things take longer than you think. <span className="text-accent">Almost thirty years of them.</span>
+            Almost thirty years of building software.
           </SectionHeading>
 
-          <div className="space-y-4">
-            {experiences.map((exp) => (
-              <article key={`${exp.company}-${exp.period}`} className="bg-ink border border-white/10 rounded-sm p-7 md:p-9">
-                <div className="grid md:grid-cols-[220px_1fr] gap-4 md:gap-10">
-                  <div>
-                    <p className="text-accent font-bold text-sm mb-1">{exp.period}</p>
-                    <p className="text-dim font-semibold text-sm">{exp.location}</p>
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-black leading-tight">{exp.company}</h3>
-                    <p className="text-muted font-bold mb-4">{exp.title}</p>
-                    <p className="text-muted font-medium leading-relaxed mb-4">{exp.description}</p>
-                    <ul className="space-y-2">
-                      {exp.highlights.map((h) => (
-                        <li key={h} className="flex gap-3 text-sm text-muted font-medium leading-relaxed">
-                          <span className="mt-2.5 w-3 h-0.5 bg-accent shrink-0" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+          <ol className="border-t border-white/15">
+            {career.map((c) => (
+              <li key={c.period} className="border-b border-white/15 py-6 grid md:grid-cols-[200px_1fr] gap-1 md:gap-10">
+                <p className="text-accent font-bold text-sm md:pt-1">{c.period}</p>
+                <div>
+                  <p className="text-lg font-black leading-snug">{c.role}</p>
+                  <p className="text-muted font-bold">{c.company}</p>
+                  <p className="text-muted font-medium leading-relaxed mt-1 max-w-2xl">{c.note}</p>
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
+          <p className="mt-6 font-semibold">
+            <a
+              href="https://www.linkedin.com/in/danielakinsella/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent underline underline-offset-4 hover:text-white transition-colors"
+            >
+              Full résumé on LinkedIn
+            </a>
+          </p>
 
           <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {skillCategories.map((cat) => (
-              <div key={cat.title} className="bg-ink border border-white/10 rounded-sm p-6">
+              <div key={cat.title} className="bg-panel rounded-sm p-6">
                 <p className="eyebrow mb-4">{cat.title}</p>
                 <div className="flex flex-wrap gap-2">
                   {cat.skills.map((skill) => (
-                    <span key={skill} className="px-3 py-1 rounded-full bg-panel text-sm font-semibold text-white">
+                    <span key={skill} className="px-3 py-1 rounded-full bg-ink text-sm font-semibold text-white">
                       {skill}
                     </span>
                   ))}
@@ -722,41 +578,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Family */}
-      <section id="family" aria-labelledby="family-heading" className="py-24 md:py-32 scroll-mt-16">
+      {/* For organizers */}
+      <section id="organizers" aria-labelledby="organizers-heading" className="py-24 md:py-32 bg-panel scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
-          <SectionHeading eyebrow="At home" id="family-heading" className="mb-6">
-            It doesn&rsquo;t know my cats. <span className="text-accent">I know my cats.</span>
+          <SectionHeading eyebrow="For organizers" id="organizers-heading" className="mb-14">
+            What you need for the program.
           </SectionHeading>
-          <p className="text-muted text-lg font-medium max-w-2xl mb-14">
-            I live in Jersey City with my husband Keith, our Lagotto Romagnolo Rasmus, and our cats. The AI doesn&rsquo;t know
-            the things that were never written down. They have never been in this room. You have.
-          </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] md:auto-rows-[240px] gap-3">
-            {familyPhotos.map((p) => (
-              <div key={p.src} className={`relative overflow-hidden rounded-sm bg-panel ${p.span ?? ""}`}>
-                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover hover:scale-105 transition-transform duration-500" />
+          <div className="grid md:grid-cols-[1.2fr_0.8fr] gap-10 md:gap-16">
+            <div className="bg-paper text-ink rounded-sm p-8 md:p-10">
+              <p className="font-extrabold mb-4">Short bio</p>
+              <p className="text-lg font-medium leading-relaxed text-panel">{shortBio}</p>
+            </div>
+            <dl className="border-t border-white/15 self-start">
+              {organizerFacts.map((f) => (
+                <div key={f.label} className="border-b border-white/15 py-5">
+                  <dt className="text-sm font-bold text-accent mb-1">{f.label}</dt>
+                  <dd className="font-semibold leading-snug">{f.value}</dd>
+                </div>
+              ))}
+              <div className="border-b border-white/15 py-5">
+                <dt className="text-sm font-bold text-accent mb-1">Photo</dt>
+                <dd className="font-semibold leading-snug">
+                  <a
+                    href="/images/story/portrait.jpg"
+                    download="daniela-kinsella.jpg"
+                    className="underline underline-offset-4 hover:text-accent transition-colors"
+                  >
+                    Download portrait (JPG)
+                  </a>
+                </dd>
               </div>
-            ))}
+            </dl>
           </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" aria-labelledby="contact-heading" className="py-24 md:py-32 bg-accent text-ink scroll-mt-16">
+      <section id="contact" aria-labelledby="contact-heading" className="on-accent py-24 md:py-32 bg-accent text-ink scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-end">
           <div>
             <p className="eyebrow mb-4" style={{ color: "#151515" }}>
-              Contact
+              Book me
             </p>
-            <h2 id="contact-heading" className="text-5xl md:text-7xl font-black leading-[1.02] tracking-tight mb-6">Thank you! Let&rsquo;s talk.</h2>
+            <h2 id="contact-heading" className="text-5xl md:text-7xl font-black leading-[1.02] tracking-tight mb-6">Tell me about your event.</h2>
             <p className="text-lg font-semibold max-w-md">
-              Keynotes, talks, workshops, or a conversation about making AI tools grown-up. Say hello.
+              Send me the date, the audience and what you want people to leave with. Keynotes, technical talks and
+              workshops, in English or German.
             </p>
           </div>
           <div className="md:justify-self-end">
-            <a href="mailto:hello@danielakinsella.com" className="block text-2xl md:text-3xl font-black underline decoration-4 underline-offset-8 hover:decoration-white transition-colors mb-8">
+            <a href={bookingHref} className="block text-2xl md:text-3xl font-black underline decoration-4 underline-offset-8 hover:decoration-white transition-colors mb-8">
               hello@danielakinsella.com
             </a>
             <ul className="flex flex-wrap gap-x-8 gap-y-3 font-bold">

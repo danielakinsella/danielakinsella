@@ -10,9 +10,9 @@ const figtree = Figtree({
 });
 
 const siteUrl = "https://danielakinsella.com";
-const title = "Daniela Kinsella | Principal Engineer & Speaker";
+const title = "Daniela Kinsella | Speaker & Principal Engineer, The New York Times";
 const description =
-  "Daniela Kinsella is a Principal Engineer at The New York Times on the AI Enablement team, building enterprise AI workflow automations. Almost 30 years of software engineering in Berlin and New York. Available for keynotes, conference talks and workshops.";
+  "Daniela Kinsella is a Principal Engineer at The New York Times who speaks and runs workshops on agentic engineering, enterprise AI automation and how AI is changing who builds software. Available for keynotes, technical talks and hands-on team workshops, in English or German.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     "agentic systems",
     "AI workflow automation",
     "keynote speaker",
+    "agentic engineering workshop",
+    "AI workshop for engineering teams",
     "engineering speaker",
     "legacy modernization",
     "AWS serverless",
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     siteName: "Daniela Kinsella",
     title,
     description:
-      "Everyone is coding now. I help make it grown-up. Principal Engineer at The New York Times, speaker on how AI is changing who builds.",
+      "Everyone is coding now. I help make it grown-up. Keynotes, technical talks and hands-on workshops on AI agents in production, by a Principal Engineer at The New York Times.",
     locale: "en_US",
     firstName: "Daniela",
     lastName: "Kinsella",
@@ -58,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description:
-      "Everyone is coding now. I help make it grown-up. Principal Engineer at The New York Times, speaker on how AI is changing who builds.",
+      "Everyone is coding now. I help make it grown-up. Keynotes, technical talks and hands-on workshops on AI agents in production, by a Principal Engineer at The New York Times.",
   },
   robots: {
     index: true,

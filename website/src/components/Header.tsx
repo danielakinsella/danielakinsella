@@ -3,12 +3,11 @@
 import { useState } from "react";
 
 const navLinks = [
-  { href: "#story", label: "Story" },
-  { href: "#now", label: "Now" },
-  { href: "#speaking", label: "Speaking" },
+  { href: "#talks", label: "Talks" },
+  { href: "#workshops", label: "Workshops" },
+  { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
-  { href: "#family", label: "Family" },
-  { href: "#contact", label: "Contact" },
+  { href: "#organizers", label: "For organizers" },
 ];
 
 export default function Header() {
@@ -34,7 +33,7 @@ export default function Header() {
           ))}
           <li>
             <a
-              href="mailto:hello@danielakinsella.com"
+              href="mailto:hello@danielakinsella.com?subject=Speaking%20inquiry"
               className="text-sm font-bold px-4 py-2 rounded-full bg-accent text-ink hover:bg-white transition-colors"
             >
               Book me
@@ -76,7 +75,7 @@ export default function Header() {
             ))}
             <li>
               <a
-                href="mailto:hello@danielakinsella.com"
+                href="mailto:hello@danielakinsella.com?subject=Speaking%20inquiry"
                 className="inline-block font-bold px-5 py-2.5 rounded-full bg-accent text-ink"
                 onClick={() => setMenuOpen(false)}
               >

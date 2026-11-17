@@ -45,3 +45,19 @@ body {
   padding: 0.5rem 0.9rem;
   font-weight: 700;
 }
+
+/* Visible keyboard focus, in the deck accent; ink on the cyan contact band */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.on-accent :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
