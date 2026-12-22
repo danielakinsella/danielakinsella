@@ -79,7 +79,7 @@ const appearances = [
     title: "Automate your business processes with workflow agents on AgentCore",
   },
   {
-    event: "Invited talk",
+    event: "Internal product summit at a large technology company",
     date: "October 21, 2026",
     format: "Keynote",
     title: "Everyone is coding now! How AI is changing who builds",
@@ -132,7 +132,7 @@ const work = [
     result: "Zero production disruption",
     title: "Replacing 20-year-old print systems",
     text:
-      "I led the replacement of undocumented systems behind the nightly print run: reverse-engineered a third-party planner with no source access, defined the architecture and wrote much of the code. Coding agents cut the timeline nearly in half. We delivered in about six months.",
+      "I led three major replacements of undocumented systems behind the nightly print run, delivered in parallel. For one, a third-party planner, I reverse-engineered the behavior with no source access, defined the architecture and wrote much of the code. Coding agents cut that timeline nearly in half, to about six months.",
   },
   {
     result: "600+ engineers reached",
@@ -159,7 +159,7 @@ const career = [
     period: "Aug 2026 – Present",
     role: "Principal Engineer, AI Automation & Agentic Systems",
     company: "The New York Times",
-    note: "Production platforms and engineering standards for enterprise AI automation.",
+    note: "Production platforms and engineering standards for enterprise AI automation. I also co-lead the Enterprise GenAI initiative.",
   },
   {
     period: "Dec 2023 – Aug 2026",
@@ -408,7 +408,7 @@ export default function Home() {
               </div>
               <div>
                 <dt className="text-sm font-extrabold text-panel-light mb-1">Last given</dt>
-                <dd className="font-bold leading-snug">Invited keynote, October 2026.</dd>
+                <dd className="font-bold leading-snug">October 2026, at a large technology company’s internal product summit, for several hundred people.</dd>
               </div>
             </dl>
           </article>
