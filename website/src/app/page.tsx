@@ -71,12 +71,16 @@ const talks = [
   },
 ];
 
-const appearances = [
+// AWS re:Invent 2026 session recording, starting where Daniela's part begins (43:18).
+const reinventVideoHref = "https://www.youtube.com/watch?v=zWPIcWVcoVQ&t=2598s";
+
+const appearances: { event: string; date: string; format: string; title: string; videoHref?: string }[] = [
   {
     event: "AWS re:Invent 2026, Las Vegas (AIM369, with AWS)",
     date: "December 3, 2026",
-    format: "Upcoming",
+    format: "Talk",
     title: "Automate your business processes with workflow agents on AgentCore",
+    videoHref: reinventVideoHref,
   },
   {
     event: "Invited talk",
@@ -420,6 +424,40 @@ export default function Home() {
             </dl>
           </article>
 
+          {/* Latest talk, on video */}
+          <article className="mt-6 bg-ink rounded-sm overflow-hidden grid md:grid-cols-2">
+            {/* The session title and Daniela's role are part of the photo, so it is never cropped */}
+            <Image
+              src="/images/reinvent-2026.jpg"
+              alt="Daniela Kinsella on stage at AWS re:Invent, presenting “Automate your business processes with workflow agents on AgentCore”"
+              width={1200}
+              height={1500}
+              sizes="(max-width: 768px) 90vw, 540px"
+              className="w-full h-auto"
+            />
+            <div className="p-8 md:p-12 self-center">
+              <p className="text-accent font-bold mb-3">Latest talk</p>
+              <h3 className="text-3xl md:text-5xl font-black leading-[1.05] tracking-tight mb-5">
+                On stage at AWS re:Invent 2026
+              </h3>
+              <p className="text-lg text-muted font-medium leading-relaxed mb-8">
+                I presented in Las Vegas on December 3, together with Will Matos and Heeki Park from AWS. The full
+                session is on YouTube, and my part starts at 43:18.
+              </p>
+              <a
+                href={reinventVideoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-accent text-ink font-bold hover:bg-white transition-colors"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 3.5v17l14-8.5z" />
+                </svg>
+                Watch my part
+              </a>
+            </div>
+          </article>
+
           {/* More talks */}
           <div className="mt-6 grid md:grid-cols-2 gap-x-16">
             {talks.map((t) => (
@@ -439,7 +477,7 @@ export default function Home() {
           {/* Appearances */}
           <div className="mt-16 grid md:grid-cols-[0.9fr_1.1fr] gap-6 md:gap-16">
             <div>
-              <h3 className="text-2xl md:text-3xl font-black leading-[1.12] tracking-tight mb-4">Recent and upcoming</h3>
+              <h3 className="text-2xl md:text-3xl font-black leading-[1.12] tracking-tight mb-4">Recent talks</h3>
               <p className="text-muted font-medium leading-relaxed max-w-sm">
                 Have a topic that isn&rsquo;t listed? If it is about agents in production, governance or enabling a team,
                 I can probably build the talk for your audience.
@@ -451,6 +489,16 @@ export default function Home() {
                   <div>
                     <p className="font-black text-lg leading-snug">{a.title}</p>
                     <p className="text-muted font-semibold">{a.event}</p>
+                    {a.videoHref && (
+                      <a
+                        href={a.videoHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-block font-bold underline underline-offset-4 hover:text-accent transition-colors"
+                      >
+                        Watch the recording
+                      </a>
+                    )}
                   </div>
                   <div className="sm:text-right">
                     <p className="text-accent font-bold text-sm">{a.format}</p>
