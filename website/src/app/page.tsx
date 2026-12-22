@@ -197,6 +197,13 @@ const skillCategories = [
 const shortBio =
   "Daniela Kinsella is a Principal Engineer at The New York Times, where she works on AI automation and agentic systems on the AI Enablement team. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has almost 30 years of software engineering experience and speaks about how AI is changing who builds software.";
 
+const familyPhotos = [
+  { src: "/images/family/with-dog.jpg", alt: "Daniela Kinsella outdoors with a curly brown dog" },
+  { src: "/images/family/cat-and-dog-laptop.jpg", alt: "A long-haired cat resting its paws on a laptop next to a curly brown dog" },
+  { src: "/images/family/with-kitten-and-dog.jpg", alt: "Daniela Kinsella with a black and white cat and a curly brown dog" },
+  { src: "/images/family/with-cat.jpg", alt: "Daniela Kinsella holding a gray tabby cat" },
+];
+
 const organizerFacts = [
   { label: "Formats", value: "Keynotes, conference talks, internal engineering events and hands-on workshops." },
   { label: "Languages", value: "English and German." },
@@ -610,6 +617,37 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Family */}
+      <section id="family" aria-labelledby="family-heading" className="py-24 md:py-32 scroll-mt-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <SectionHeading eyebrow="Off stage" id="family-heading" className="mb-6">
+            And this is home.
+          </SectionHeading>
+          <p className="text-muted text-lg font-medium leading-relaxed max-w-2xl mb-14">
+            My husband, our dog and our cats.
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
+              <Image
+                src="/images/family/couple.jpg"
+                alt="Daniela Kinsella and her husband"
+                fill
+                sizes="(max-width: 768px) 90vw, 540px"
+                className="object-cover"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {familyPhotos.map((p) => (
+                <div key={p.src} className="relative aspect-[3/4] overflow-hidden rounded-sm">
+                  <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 45vw, 270px" className="object-cover" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
