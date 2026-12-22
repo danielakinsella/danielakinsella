@@ -50,7 +50,7 @@ const talks = [
     title: "What’s your workflow?",
     subtitle: "An email-to-data platform in production",
     text:
-      "I build the smallest version live, then show how the production platform runs on AWS Bedrock and AgentCore, and why it spread to four teams in six months.",
+      "I build the smallest version live, then show how the production platform runs on AWS Bedrock and AgentCore, and why other teams picked it up.",
     audience: "Engineers who want to ship their first agent",
   },
   {
@@ -130,7 +130,7 @@ const work = [
     result: "Four teams in six months",
     title: "Email-to-data platform",
     text:
-      "I founded the platform on AWS Bedrock and AgentCore. It spread to four teams in six months, and one workflow surfaced 21% more items than the manual process.",
+      "I founded the platform on AWS Bedrock and AgentCore. One workflow surfaced 21% more items than the manual process.",
   },
   {
     result: "Zero production disruption",
@@ -160,42 +160,23 @@ const work = [
 
 const career = [
   {
-    period: "Aug 2026 – Present",
-    role: "Principal Engineer, AI Enablement",
+    period: "2023 – Present",
+    role: "Principal Engineer, AI Enablement (since August 2026)",
     company: "The New York Times",
-    note: "Production platforms and engineering standards for enterprise AI automation. I also co-lead the Enterprise GenAI initiative.",
-  },
-  {
-    period: "Dec 2023 – Aug 2026",
-    role: "Staff Software Engineer, Co-Lead of the Enterprise GenAI Initiative",
-    company: "The New York Times",
-    note: "Enterprise Technology, supporting the systems behind the newspaper’s nightly print production.",
+    note: "Production platforms and engineering standards for enterprise AI automation. I co-lead the Enterprise GenAI initiative, and before this role I was a Staff Software Engineer on the systems behind the nightly print run.",
   },
   {
     period: "2018 – 2023",
     role: "Tech Lead & Senior Software Engineer",
     company: "Patch.com",
-    note: "A news platform serving 20+ million monthly users, on TypeScript, Node.js, React and AWS serverless.",
+    note: "A news platform serving 20+ million monthly users.",
   },
   {
-    period: "2007 – 2018",
-    role: "Founder and lead developer",
-    company: "HelloPlugin, Berlin, and NameFace, New York",
-    note: "An eight-engineer web shop building for Mercedes-Benz, Adidas, Electronic Arts and Deutsche Telekom, then a facial-recognition startup.",
+    period: "1999 – 2018",
+    role: "Founder and engineering lead",
+    company: "Berlin and New York",
+    note: "I led engineering and product teams, ran a web shop building for Mercedes-Benz, Adidas and Electronic Arts, then founded a facial-recognition startup.",
   },
-  {
-    period: "1999 – 2007",
-    role: "Engineering and product leadership",
-    company: "Pixelpark, GFKL Financial Services, GameDuell",
-    note: "Including Director of Project Management at GameDuell, scaling the team from 10 to 30+ engineers.",
-  },
-];
-
-const skillCategories = [
-  { title: "AI enablement", skills: ["Claude Code SDK", "MCP", "Agentic workflows", "RAG", "AWS Bedrock", "AWS AgentCore", "Strands Agents", "LLM integration"] },
-  { title: "Languages & frameworks", skills: ["TypeScript", "Node.js", "Python", "React", "Next.js", "SQL", "Bash"] },
-  { title: "AWS & serverless", skills: ["Lambda", "Step Functions", "EventBridge", "SQS", "SNS", "DynamoDB", "RDS", "S3", "IAM"] },
-  { title: "Infrastructure & CI/CD", skills: ["Terraform", "GitHub Actions", "HashiCorp Vault", "Fastly", "CloudWatch", "Datadog"] },
 ];
 
 const shortBio =
@@ -294,9 +275,9 @@ export default function Home() {
       <Header />
       <main>
 
-      {/* Hero */}
+      {/* Hero. On phones the buttons and stage photo come before the intro text. */}
       <section className="pt-16 min-h-screen flex items-center">
-        <div className="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-[1.15fr_0.85fr] gap-12 md:gap-16 items-center w-full">
+        <div className="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-[1.15fr_0.85fr] md:grid-rows-[auto_auto_1fr] md:gap-x-16 w-full">
           <div>
             <p className="text-xl md:text-2xl font-black tracking-tight mb-5">
               <span className="block text-accent">Principal Engineer, AI Enablement</span>
@@ -305,42 +286,41 @@ export default function Home() {
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.02] tracking-tight mb-7">
               Everyone is coding now. <span className="text-accent">I help make it grown-up.</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted font-medium leading-relaxed max-w-xl mb-9">
-              I&rsquo;m Daniela Kinsella. I give keynotes and technical talks, and I run hands-on workshops that get teams
-              building with AI agents. Everything I teach comes from systems I run in production on the AI Enablement
-              team at The New York Times.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href={bookingHref}
-                className="inline-flex items-center px-6 py-3 rounded-full bg-accent text-ink font-bold hover:bg-white transition-colors"
-              >
-                Book me for your event
-              </a>
-              <a
-                href="#talks"
-                className="inline-flex items-center px-6 py-3 rounded-full border-2 border-white/25 text-white font-bold hover:border-accent hover:text-accent transition-colors"
-              >
-                See the talks
-              </a>
-            </div>
           </div>
-          <div className="relative md:justify-self-end w-full max-w-sm md:max-w-md">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
-              <Image
-                src="/images/story/portrait.jpg"
-                alt="Daniela Kinsella"
-                fill
-                priority
-                sizes="(max-width: 768px) 90vw, 40vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-4 -left-4 bg-paper text-ink px-4 py-2 rounded-sm shadow-xl">
-              <p className="font-black leading-tight">Daniela Kinsella</p>
-              <p className="text-xs text-panel font-semibold">Keynotes, talks and workshops</p>
-            </div>
+          <p className="order-3 md:order-none text-lg md:text-xl text-muted font-medium leading-relaxed max-w-xl mt-8 md:mt-0 md:mb-9">
+            I&rsquo;m Daniela Kinsella. I give keynotes and technical talks, and I run hands-on workshops that get teams
+            building with AI agents. Everything I teach comes from systems I run in production on the AI Enablement
+            team at The New York Times.
+          </p>
+          <div className="order-1 md:order-none md:self-start flex flex-wrap gap-4">
+            <a
+              href={bookingHref}
+              className="inline-flex items-center px-6 py-3 rounded-full bg-accent text-ink font-bold hover:bg-white transition-colors"
+            >
+              Book me for your event
+            </a>
+            <a
+              href={reinventVideoHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border-2 border-white/25 text-white font-bold hover:border-accent hover:text-accent transition-colors"
+            >
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3.5v17l14-8.5z" />
+              </svg>
+              Watch me speak
+            </a>
           </div>
+          {/* The session title and Daniela's name and role are part of the photo, so it is never cropped */}
+          <Image
+            src="/images/reinvent-2026.jpg"
+            alt="Daniela Kinsella on stage at AWS re:Invent, presenting “Automate your business processes with workflow agents on AgentCore”"
+            width={1200}
+            height={1500}
+            priority
+            sizes="(max-width: 768px) 90vw, 448px"
+            className="order-2 md:order-none mt-8 md:mt-0 w-full h-auto max-w-md rounded-sm md:col-start-2 md:row-start-1 md:row-span-3 md:self-center md:justify-self-end"
+          />
         </div>
       </section>
 
@@ -424,25 +404,18 @@ export default function Home() {
           </article>
 
           {/* Latest talk, on video */}
-          <article className="mt-6 bg-ink rounded-sm overflow-hidden grid md:grid-cols-2">
-            {/* The session title and Daniela's role are part of the photo, so it is never cropped */}
-            <Image
-              src="/images/reinvent-2026.jpg"
-              alt="Daniela Kinsella on stage at AWS re:Invent, presenting “Automate your business processes with workflow agents on AgentCore”"
-              width={1200}
-              height={1500}
-              sizes="(max-width: 768px) 90vw, 540px"
-              className="w-full h-auto"
-            />
-            <div className="p-8 md:p-12 self-center">
+          <article className="mt-6 bg-ink rounded-sm p-8 md:p-12 grid md:grid-cols-[1.35fr_0.65fr] gap-8 md:gap-16 items-center">
+            <div>
               <p className="text-accent font-bold mb-3">Latest talk</p>
               <h3 className="text-3xl md:text-5xl font-black leading-[1.05] tracking-tight mb-5">
                 On stage at AWS re:Invent 2026
               </h3>
-              <p className="text-lg text-muted font-medium leading-relaxed mb-8">
+              <p className="text-lg text-muted font-medium leading-relaxed max-w-xl">
                 I presented in Las Vegas on December 3, together with Will Matos and Heeki Park from AWS. The full
                 session is on YouTube, and my part starts at 43:18.
               </p>
+            </div>
+            <div className="md:justify-self-end">
               <a
                 href={reinventVideoHref}
                 target="_blank"
@@ -614,21 +587,6 @@ export default function Home() {
               Full résumé on LinkedIn
             </a>
           </p>
-
-          <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {skillCategories.map((cat) => (
-              <div key={cat.title} className="bg-panel rounded-sm p-6">
-                <p className="eyebrow mb-4">{cat.title}</p>
-                <div className="flex flex-wrap gap-2">
-                  {cat.skills.map((skill) => (
-                    <span key={skill} className="px-3 py-1 rounded-full bg-ink text-sm font-semibold text-white">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -641,6 +599,14 @@ export default function Home() {
 
           <div className="grid md:grid-cols-[1.2fr_0.8fr] gap-10 md:gap-16">
             <div className="bg-paper text-ink rounded-sm p-8 md:p-10">
+              <Image
+                src="/images/story/portrait.jpg"
+                alt="Daniela Kinsella"
+                width={1200}
+                height={1600}
+                sizes="112px"
+                className="w-28 h-auto rounded-sm mb-6"
+              />
               <p className="font-extrabold mb-4">Short bio</p>
               <p className="text-lg font-medium leading-relaxed text-panel">{shortBio}</p>
             </div>
