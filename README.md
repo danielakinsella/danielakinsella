@@ -2,7 +2,7 @@
 
 **Principal Engineer · AI Automation & Agentic Systems**
 
-I'm a Principal Engineer with 25+ years of experience building, stabilizing, and modernizing complex distributed systems. I combine deep architectural expertise with a founder's mindset to future-proof the health of mission-critical software.
+I'm a Principal Engineer with 27 years of experience building, stabilizing, and modernizing complex distributed systems. I combine deep architectural expertise with a founder's mindset to future-proof the health of mission-critical software.
 
 ## What I Do
 
@@ -22,7 +22,7 @@ I'm a Principal Engineer with 25+ years of experience building, stabilizing, and
 - **The New York Times** — Principal Engineer, AI Automation & Agentic Systems (2026–Present)
 - **The New York Times** — Staff Software Engineer, Co-Lead, Enterprise GenAI Initiative (2023–2026)
 - **Patch.com** — Tech Lead & Senior Software Engineer (2018–2023)
-- **NameFace** — Co-Founder & Senior Software Engineer (2015–2016)
+- **NameFace** — Co-Founder & Senior Software Engineer (2015–2018)
 - **HelloPlugin GmbH** — Founder & CEO, Berlin (2007–2015)
 - **AWS Certified Cloud Practitioner**
 

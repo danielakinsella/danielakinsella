@@ -10,9 +10,9 @@ const bookingHref = "mailto:hello@danielakinsella.com?subject=Speaking%20inquiry
 
 const stats = [
   { value: "600", suffix: "+", text: "engineers reached by the agentic engineering training I co-designed." },
-  { value: "5", suffix: "", text: "teams adopted the email-to-data platform I founded, in its first six months." },
+  { value: "4", suffix: "", text: "teams adopted the email-to-data platform I founded, in its first six months." },
   { value: "0", suffix: "", text: "production disruptions replacing 20-year-old print systems at The Times." },
-  { value: "30", suffix: "yrs", text: "of software engineering, from web agencies to The New York Times." },
+  { value: "27", suffix: "yrs", text: "of software engineering, from web agencies to The New York Times." },
 ];
 
 const offers = [
@@ -50,7 +50,7 @@ const talks = [
     title: "What’s your workflow?",
     subtitle: "An email-to-data platform in production",
     text:
-      "I build the smallest version live, then show how the production platform runs on AWS Bedrock and AgentCore, and why it spread to five teams in six months.",
+      "I build the smallest version live, then show how the production platform runs on AWS Bedrock and AgentCore, and why it spread to four teams in six months.",
     audience: "Engineers who want to ship their first agent",
   },
   {
@@ -83,7 +83,7 @@ const appearances: { event: string; date: string; format: string; title: string;
     videoHref: reinventVideoHref,
   },
   {
-    event: "Invited talk",
+    event: "Internal product summit at a large technology company",
     date: "October 21, 2026",
     format: "Keynote",
     title: "Everyone is coding now! How AI is changing who builds",
@@ -127,16 +127,16 @@ const teamOutcomes = [
 
 const work = [
   {
-    result: "Five teams in six months",
+    result: "Four teams in six months",
     title: "Email-to-data platform",
     text:
-      "I founded the platform on AWS Bedrock and AgentCore. It spread to five teams in six months, and one workflow surfaced 21% more items than the manual process.",
+      "I founded the platform on AWS Bedrock and AgentCore. It spread to four teams in six months, and one workflow surfaced 21% more items than the manual process.",
   },
   {
     result: "Zero production disruption",
     title: "Replacing 20-year-old print systems",
     text:
-      "I led the replacement of undocumented systems behind the nightly print run: reverse-engineered a third-party planner with no source access, defined the architecture and wrote much of the code. Coding agents cut the timeline nearly in half. We delivered in about six months.",
+      "I led three major replacements of undocumented systems behind the nightly print run, delivered in parallel. For one, a third-party planner, I reverse-engineered the behavior with no source access, defined the architecture and wrote much of the code. Coding agents cut that timeline nearly in half, to about six months.",
   },
   {
     result: "600+ engineers reached",
@@ -163,7 +163,7 @@ const career = [
     period: "Aug 2026 – Present",
     role: "Principal Engineer, AI Automation & Agentic Systems",
     company: "The New York Times",
-    note: "Production platforms and engineering standards for enterprise AI automation.",
+    note: "Production platforms and engineering standards for enterprise AI automation. I also co-lead the Enterprise GenAI initiative.",
   },
   {
     period: "Dec 2023 – Aug 2026",
@@ -199,7 +199,7 @@ const skillCategories = [
 ];
 
 const shortBio =
-  "Daniela Kinsella is a Principal Engineer at The New York Times, where she works on AI automation and agentic systems on the AI Enablement team. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has almost 30 years of software engineering experience and speaks about how AI is changing who builds software.";
+  "Daniela Kinsella is a Principal Engineer at The New York Times, where she works on AI automation and agentic systems on the AI Enablement team. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has 27 years of software engineering experience and speaks about how AI is changing who builds software.";
 
 const familyPhotos = [
   { src: "/images/family/with-dog.jpg", alt: "Daniela Kinsella outdoors with a curly brown dog" },
@@ -419,7 +419,7 @@ export default function Home() {
               </div>
               <div>
                 <dt className="text-sm font-extrabold text-panel-light mb-1">Last given</dt>
-                <dd className="font-bold leading-snug">Invited keynote, October 2026.</dd>
+                <dd className="font-bold leading-snug">October 2026, at a large technology company’s internal product summit, for several hundred people.</dd>
               </div>
             </dl>
           </article>
@@ -590,7 +590,7 @@ export default function Home() {
       <section id="experience" aria-labelledby="experience-heading" className="py-24 md:py-32 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="Experience" id="experience-heading" className="mb-14">
-            Almost thirty years of building software.
+            27 years of building software.
           </SectionHeading>
 
           <ol className="border-t border-white/15">
