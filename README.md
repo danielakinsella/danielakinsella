@@ -1,12 +1,12 @@
 # Hi, I'm Daniela Kinsella
 
-**Principal Engineer · AI Automation & Agentic Systems**
+**Principal Engineer, AI Enablement**
 
 I'm a Principal Engineer with 27 years of experience building, stabilizing, and modernizing complex distributed systems. I combine deep architectural expertise with a founder's mindset to future-proof the health of mission-critical software.
 
 ## What I Do
 
-- **Principal Engineer** at [The New York Times](https://www.nytimes.com/) — AI automation and agentic systems in Enterprise Technology
+- **Principal Engineer, AI Enablement** at [The New York Times](https://www.nytimes.com/) — AI automation and agentic systems in Enterprise Technology
 - **Legacy Modernization** — reverse-engineering and replacing 20+ year-old mission-critical systems with zero production downtime
 - **GenAI Innovation** — operationalizing AI strategies and implementing agentic workflows with Claude Code SDK, AWS Bedrock, and MCP
 - **Cloud Architecture** — decoupling monoliths into resilient, event-driven AWS Serverless architectures
@@ -19,7 +19,7 @@ I'm a Principal Engineer with 27 years of experience building, stabilizing, and 
 
 ## Career Highlights
 
-- **The New York Times** — Principal Engineer, AI Automation & Agentic Systems (2026–Present)
+- **The New York Times** — Principal Engineer, AI Enablement (2026–Present)
 - **The New York Times** — Staff Software Engineer, Co-Lead, Enterprise GenAI Initiative (2023–2026)
 - **Patch.com** — Tech Lead & Senior Software Engineer (2018–2023)
 - **NameFace** — Co-Founder & Senior Software Engineer (2015–2018)

@@ -10,9 +10,9 @@ const figtree = Figtree({
 });
 
 const siteUrl = "https://danielakinsella.com";
-const title = "Daniela Kinsella | Speaker & Principal Engineer, The New York Times";
+const title = "Daniela Kinsella | Speaker & Principal Engineer, AI Enablement, The New York Times";
 const description =
-  "Daniela Kinsella is a Principal Engineer at The New York Times who speaks and runs workshops on agentic engineering, enterprise AI automation and how AI is changing who builds software. Available for keynotes, technical talks and hands-on team workshops, in English or German.";
+  "Daniela Kinsella is Principal Engineer, AI Enablement, at The New York Times. She speaks and runs workshops on agentic engineering, enterprise AI automation and how AI is changing who builds software. Available for keynotes, technical talks and hands-on team workshops, in English or German.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

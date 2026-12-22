@@ -161,7 +161,7 @@ const work = [
 const career = [
   {
     period: "Aug 2026 – Present",
-    role: "Principal Engineer, AI Automation & Agentic Systems",
+    role: "Principal Engineer, AI Enablement",
     company: "The New York Times",
     note: "Production platforms and engineering standards for enterprise AI automation. I also co-lead the Enterprise GenAI initiative.",
   },
@@ -199,7 +199,7 @@ const skillCategories = [
 ];
 
 const shortBio =
-  "Daniela Kinsella is a Principal Engineer at The New York Times, where she works on AI automation and agentic systems on the AI Enablement team. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has 27 years of software engineering experience and speaks about how AI is changing who builds software.";
+  "Daniela Kinsella is Principal Engineer, AI Enablement, at The New York Times, where she works on AI automation and agentic systems. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has 27 years of software engineering experience and speaks about how AI is changing who builds software.";
 
 const familyPhotos = [
   { src: "/images/family/with-dog.jpg", alt: "Daniela Kinsella outdoors with a curly brown dog" },
@@ -238,9 +238,9 @@ const personJsonLd = {
   name: "Daniela Kinsella",
   url: "https://danielakinsella.com",
   image: "https://danielakinsella.com/images/story/portrait.jpg",
-  jobTitle: "Principal Engineer",
+  jobTitle: "Principal Engineer, AI Enablement",
   description:
-    "Principal Engineer at The New York Times on the AI Enablement team. Keynote speaker and workshop lead on agentic engineering, enterprise AI automation and how AI is changing who builds software.",
+    "Principal Engineer, AI Enablement, at The New York Times. Keynote speaker and workshop lead on agentic engineering, enterprise AI automation and how AI is changing who builds software.",
   email: "mailto:hello@danielakinsella.com",
   worksFor: {
     "@type": "Organization",
@@ -299,9 +299,8 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-[1.15fr_0.85fr] gap-12 md:gap-16 items-center w-full">
           <div>
             <p className="text-xl md:text-2xl font-black tracking-tight mb-5">
-              <span className="text-accent">Principal Engineer</span>
-              <span className="text-dim mx-2.5">·</span>
-              <span className="text-muted">The New York Times</span>
+              <span className="block text-accent">Principal Engineer, AI Enablement</span>
+              <span className="block text-muted">The New York Times</span>
             </p>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.02] tracking-tight mb-7">
               Everyone is coding now. <span className="text-accent">I help make it grown-up.</span>
