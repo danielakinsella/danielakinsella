@@ -2,7 +2,7 @@
 
 **Principal Engineer · AI Automation & Agentic Systems**
 
-I'm a Principal Engineer with 25+ years of experience building, stabilizing, and modernizing complex distributed systems. I combine deep architectural expertise with a founder's mindset to future-proof the health of mission-critical software.
+I'm a Principal Engineer with 27 years of experience building, stabilizing, and modernizing complex distributed systems. I combine deep architectural expertise with a founder's mindset to future-proof the health of mission-critical software.
 
 ## What I Do
 
