@@ -10,9 +10,9 @@ const bookingHref = "mailto:hello@danielakinsella.com?subject=Speaking%20inquiry
 
 const stats = [
   { value: "600", suffix: "+", text: "engineers reached by the agentic engineering training I co-designed." },
-  { value: "5", suffix: "", text: "teams adopted the email-to-data platform I founded, in its first six months." },
+  { value: "4", suffix: "", text: "teams adopted the email-to-data platform I founded, in its first six months." },
   { value: "0", suffix: "", text: "production disruptions replacing 20-year-old print systems at The Times." },
-  { value: "30", suffix: "yrs", text: "of software engineering, from web agencies to The New York Times." },
+  { value: "27", suffix: "yrs", text: "of software engineering, from web agencies to The New York Times." },
 ];
 
 const offers = [
@@ -50,7 +50,7 @@ const talks = [
     title: "What’s your workflow?",
     subtitle: "An email-to-data platform in production",
     text:
-      "I build the smallest version live, then show how the production platform runs on AWS Bedrock and AgentCore, and why it spread to five teams in six months.",
+      "I build the smallest version live, then show how the production platform runs on AWS Bedrock and AgentCore, and why it spread to four teams in six months.",
     audience: "Engineers who want to ship their first agent",
   },
   {
@@ -71,15 +71,19 @@ const talks = [
   },
 ];
 
-const appearances = [
+// AWS re:Invent 2026 session recording, starting where Daniela's part begins (43:18).
+const reinventVideoHref = "https://www.youtube.com/watch?v=zWPIcWVcoVQ&t=2598s";
+
+const appearances: { event: string; date: string; format: string; title: string; videoHref?: string }[] = [
   {
     event: "AWS re:Invent 2026, Las Vegas (AIM369, with AWS)",
     date: "December 3, 2026",
-    format: "Upcoming",
+    format: "Talk",
     title: "Automate your business processes with workflow agents on AgentCore",
+    videoHref: reinventVideoHref,
   },
   {
-    event: "Invited talk",
+    event: "Internal product summit at a large technology company",
     date: "October 21, 2026",
     format: "Keynote",
     title: "Everyone is coding now! How AI is changing who builds",
@@ -123,16 +127,16 @@ const teamOutcomes = [
 
 const work = [
   {
-    result: "Five teams in six months",
+    result: "Four teams in six months",
     title: "Email-to-data platform",
     text:
-      "I founded the platform on AWS Bedrock and AgentCore. It spread to five teams in six months, and one workflow surfaced 21% more items than the manual process.",
+      "I founded the platform on AWS Bedrock and AgentCore. It spread to four teams in six months, and one workflow surfaced 21% more items than the manual process.",
   },
   {
     result: "Zero production disruption",
     title: "Replacing 20-year-old print systems",
     text:
-      "I led the replacement of undocumented systems behind the nightly print run: reverse-engineered a third-party planner with no source access, defined the architecture and wrote much of the code. Coding agents cut the timeline nearly in half. We delivered in about six months.",
+      "I led three major replacements of undocumented systems behind the nightly print run, delivered in parallel. For one, a third-party planner, I reverse-engineered the behavior with no source access, defined the architecture and wrote much of the code. Coding agents cut that timeline nearly in half, to about six months.",
   },
   {
     result: "600+ engineers reached",
@@ -159,7 +163,7 @@ const career = [
     period: "Aug 2026 – Present",
     role: "Principal Engineer, AI Automation & Agentic Systems",
     company: "The New York Times",
-    note: "Production platforms and engineering standards for enterprise AI automation.",
+    note: "Production platforms and engineering standards for enterprise AI automation. I also co-lead the Enterprise GenAI initiative.",
   },
   {
     period: "Dec 2023 – Aug 2026",
@@ -195,7 +199,14 @@ const skillCategories = [
 ];
 
 const shortBio =
-  "Daniela Kinsella is a Principal Engineer at The New York Times, where she works on AI automation and agentic systems on the AI Enablement team. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has almost 30 years of software engineering experience and speaks about how AI is changing who builds software.";
+  "Daniela Kinsella is a Principal Engineer at The New York Times, where she works on AI automation and agentic systems on the AI Enablement team. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has 27 years of software engineering experience and speaks about how AI is changing who builds software.";
+
+const familyPhotos = [
+  { src: "/images/family/with-dog.jpg", alt: "Daniela Kinsella outdoors with a curly brown dog" },
+  { src: "/images/family/cat-and-dog-laptop.jpg", alt: "A long-haired cat resting its paws on a laptop next to a curly brown dog" },
+  { src: "/images/family/with-kitten-and-dog.jpg", alt: "Daniela Kinsella with a black and white cat and a curly brown dog" },
+  { src: "/images/family/with-cat.jpg", alt: "Daniela Kinsella holding a gray tabby cat" },
+];
 
 const organizerFacts = [
   { label: "Formats", value: "Keynotes, conference talks, internal engineering events and hands-on workshops." },
@@ -408,9 +419,43 @@ export default function Home() {
               </div>
               <div>
                 <dt className="text-sm font-extrabold text-panel-light mb-1">Last given</dt>
-                <dd className="font-bold leading-snug">Invited keynote, October 2026.</dd>
+                <dd className="font-bold leading-snug">October 2026, at a large technology company’s internal product summit, for several hundred people.</dd>
               </div>
             </dl>
+          </article>
+
+          {/* Latest talk, on video */}
+          <article className="mt-6 bg-ink rounded-sm overflow-hidden grid md:grid-cols-2">
+            {/* The session title and Daniela's role are part of the photo, so it is never cropped */}
+            <Image
+              src="/images/reinvent-2026.jpg"
+              alt="Daniela Kinsella on stage at AWS re:Invent, presenting “Automate your business processes with workflow agents on AgentCore”"
+              width={1200}
+              height={1500}
+              sizes="(max-width: 768px) 90vw, 540px"
+              className="w-full h-auto"
+            />
+            <div className="p-8 md:p-12 self-center">
+              <p className="text-accent font-bold mb-3">Latest talk</p>
+              <h3 className="text-3xl md:text-5xl font-black leading-[1.05] tracking-tight mb-5">
+                On stage at AWS re:Invent 2026
+              </h3>
+              <p className="text-lg text-muted font-medium leading-relaxed mb-8">
+                I presented in Las Vegas on December 3, together with Will Matos and Heeki Park from AWS. The full
+                session is on YouTube, and my part starts at 43:18.
+              </p>
+              <a
+                href={reinventVideoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-accent text-ink font-bold hover:bg-white transition-colors"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 3.5v17l14-8.5z" />
+                </svg>
+                Watch my part
+              </a>
+            </div>
           </article>
 
           {/* More talks */}
@@ -432,7 +477,7 @@ export default function Home() {
           {/* Appearances */}
           <div className="mt-16 grid md:grid-cols-[0.9fr_1.1fr] gap-6 md:gap-16">
             <div>
-              <h3 className="text-2xl md:text-3xl font-black leading-[1.12] tracking-tight mb-4">Recent and upcoming</h3>
+              <h3 className="text-2xl md:text-3xl font-black leading-[1.12] tracking-tight mb-4">Recent talks</h3>
               <p className="text-muted font-medium leading-relaxed max-w-sm">
                 Have a topic that isn&rsquo;t listed? If it is about agents in production, governance or enabling a team,
                 I can probably build the talk for your audience.
@@ -444,6 +489,16 @@ export default function Home() {
                   <div>
                     <p className="font-black text-lg leading-snug">{a.title}</p>
                     <p className="text-muted font-semibold">{a.event}</p>
+                    {a.videoHref && (
+                      <a
+                        href={a.videoHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-block font-bold underline underline-offset-4 hover:text-accent transition-colors"
+                      >
+                        Watch the recording
+                      </a>
+                    )}
                   </div>
                   <div className="sm:text-right">
                     <p className="text-accent font-bold text-sm">{a.format}</p>
@@ -535,7 +590,7 @@ export default function Home() {
       <section id="experience" aria-labelledby="experience-heading" className="py-24 md:py-32 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="Experience" id="experience-heading" className="mb-14">
-            Almost thirty years of building software.
+            27 years of building software.
           </SectionHeading>
 
           <ol className="border-t border-white/15">
@@ -610,6 +665,37 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Family */}
+      <section id="family" aria-labelledby="family-heading" className="py-24 md:py-32 scroll-mt-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <SectionHeading eyebrow="Off stage" id="family-heading" className="mb-6">
+            And this is home.
+          </SectionHeading>
+          <p className="text-muted text-lg font-medium leading-relaxed max-w-2xl mb-14">
+            My husband, our dog and our cats.
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
+              <Image
+                src="/images/family/couple.jpg"
+                alt="Daniela Kinsella and her husband"
+                fill
+                sizes="(max-width: 768px) 90vw, 540px"
+                className="object-cover"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {familyPhotos.map((p) => (
+                <div key={p.src} className="relative aspect-[3/4] overflow-hidden rounded-sm">
+                  <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 45vw, 270px" className="object-cover" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
