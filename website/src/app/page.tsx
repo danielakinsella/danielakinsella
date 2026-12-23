@@ -57,7 +57,7 @@ export default function Home() {
               <span className="block text-muted">The New York Times</span>
             </p>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.02] tracking-tight mb-7">
-              Everyone is coding now. <span className="text-accent">I help make it grown-up.</span>
+              Everyone is coding now. <span className="block text-accent">I help teams make it count.</span>
             </h1>
           </div>
           <p className="order-3 md:order-none text-lg md:text-xl text-muted font-medium leading-relaxed max-w-xl mt-8 md:mt-0 md:mb-9">
@@ -255,7 +255,7 @@ export default function Home() {
       <section id="workshops" aria-labelledby="workshops-heading" className="py-24 md:py-32 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="Workshops and team enablement" id="workshops-heading" className="mb-6">
-            First everyone builds. <span className="text-accent">Then somebody has to make it grown-up.</span>
+            First everyone builds. <span className="block text-accent">Then we make it count.</span>
           </SectionHeading>
           <p className="text-muted text-lg font-medium leading-relaxed max-w-2xl mb-14">
             At The Times I help the people who understand the work build their own tools, and I make sure those tools
@@ -278,7 +278,7 @@ export default function Home() {
             </div>
             <div className="bg-panel text-white p-8 rounded-sm">
               <p className="text-accent text-4xl font-black mb-6">2</p>
-              <p className="text-2xl font-black mb-1">Make it grown-up</p>
+              <p className="text-2xl font-black mb-1">Make it official</p>
               <p className="text-muted font-semibold">Stable. Observable. Secure. Governed. Somebody still has to carry the pager.</p>
             </div>
           </div>

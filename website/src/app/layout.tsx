@@ -13,7 +13,7 @@ const figtree = Figtree({
 // Search results cut titles at about 60 characters and descriptions at about 155.
 const title = "Daniela Kinsella | AI Keynote Speaker & Principal Engineer";
 const description =
-  "Keynotes, technical talks and hands-on workshops on AI agents in production, by Daniela Kinsella, Principal Engineer, AI Enablement, at The New York Times.";
+  "Everyone is coding now. I help teams make it count. Keynotes, talks, workshops on AI agents by Daniela Kinsella, Principal Engineer at The New York Times.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "Daniela Kinsella",
     title,
     description:
-      "Everyone is coding now. I help make it grown-up. Keynotes, technical talks and hands-on workshops on AI agents in production, by a Principal Engineer at The New York Times.",
+      "Everyone is coding now. I help teams make it count. Keynotes, technical talks and hands-on workshops on AI agents in production, by a Principal Engineer at The New York Times.",
     locale: "en_US",
     firstName: "Daniela",
     lastName: "Kinsella",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description:
-      "Everyone is coding now. I help make it grown-up. Keynotes, technical talks and hands-on workshops on AI agents in production, by a Principal Engineer at The New York Times.",
+      "Everyone is coding now. I help teams make it count. Keynotes, technical talks and hands-on workshops on AI agents in production, by a Principal Engineer at The New York Times.",
   },
   robots: {
     index: true,
