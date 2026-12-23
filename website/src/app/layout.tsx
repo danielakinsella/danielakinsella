@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
+import { siteUrl } from "@/content/site";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -9,10 +10,10 @@ const figtree = Figtree({
   display: "swap",
 });
 
-const siteUrl = "https://danielakinsella.com";
-const title = "Daniela Kinsella | Speaker & Principal Engineer, AI Enablement, The New York Times";
+// Search results cut titles at about 60 characters and descriptions at about 155.
+const title = "Daniela Kinsella | AI Keynote Speaker & Principal Engineer";
 const description =
-  "Daniela Kinsella is Principal Engineer, AI Enablement, at The New York Times. She speaks and runs workshops on agentic engineering, enterprise AI automation and how AI is changing who builds software. Available for keynotes, technical talks and hands-on team workshops, in English or German.";
+  "Keynotes, technical talks and hands-on workshops on AI agents in production, by Daniela Kinsella, Principal Engineer, AI Enablement, at The New York Times.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
