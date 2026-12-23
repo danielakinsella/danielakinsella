@@ -1,7 +1,7 @@
 import { reinventVideoHref, siteUrl } from "./site";
 
-// Written from the transcript of Daniela's part of the session (43:18 to 58:20),
-// with the numbers taken from the slides.
+// Written from Daniela's speaker notes for the session, with the exact numbers
+// taken from the slides. Daniela's part of the video runs from 43:18 to 58:20.
 
 const videoId = "zWPIcWVcoVQ";
 const startSeconds = 2598;
@@ -15,7 +15,7 @@ export const reinventTalk = {
   headline: "Have we seen this story before?",
   subhead: "Workflow agents in production at The New York Times",
   intro:
-    "The same story reaches a newsroom many times, in many inboxes. At AWS re:Invent 2026 I showed the agents we run in production to recognize it, what they are allowed to do, and how we plan to get from a handful of inboxes to more than a thousand.",
+    "At The New York Times, the same thing arrives many times. At AWS re:Invent 2026 I showed the agents we run in production to recognize it, what they are allowed to do, and how we plan to get from a handful of inboxes to thousands.",
   facts: [
     { label: "Event", value: "AWS re:Invent 2026, Las Vegas" },
     { label: "Date", value: "December 3, 2026" },
@@ -23,112 +23,135 @@ export const reinventTalk = {
   ],
   video: {
     watchHref: reinventVideoHref,
-    embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?start=${startSeconds}`,
-    thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?start=${startSeconds}&autoplay=1`,
+    poster: "/images/reinvent-2026-video.jpg",
     uploadDate: "2026-12-11T19:15:44-08:00",
     duration: "PT59M21S",
   },
   results: [
     { value: "7,201", text: "alert emails came in over a few months." },
-    { value: "44,463", text: "items were inside those emails. Somebody used to look at every one." },
+    { value: "44,463", text: "items were inside those emails, mostly repeating each other." },
     { value: "3 in 4", text: "items were filtered out before a person had to see them." },
     { value: "466", text: "Slack threads were left to check, one for each story." },
   ],
   takeaways: [
     {
-      title: "Solve as much as you can with code",
-      text: "If a lookup can answer the question, don’t call a model. Code is faster and cheaper.",
+      title: "A key catches the exact repeats",
+      text: "If a lookup can answer the question, don’t call a model. Code is faster and cheaper, so it always goes first.",
     },
     {
-      title: "Use the lightest model that does the job well",
-      text: "Test it on your hard cases. A small model was right for most of our steps, and wrong for one.",
+      title: "A model matches the ones that look different",
+      text: "Use the lightest model that does the job well, and pay for the bigger one only where your tests say you need it.",
     },
     {
-      title: "Let a person make the final decision",
-      text: "Our agents read, sort and group. They never email anybody. What they find always ends with a human.",
+      title: "A person decides",
+      text: "Recognizing a claim isn’t deciding it. What our agents find always ends with a human.",
     },
   ],
   sections: [
     {
       id: "problem",
-      title: "The same story, five times before breakfast",
+      title: "Five messages, three inboxes, one claim",
       paragraphs: [
-        "At The Times we get the same stories, alerts and emails again and again. Take a made-up example. Overnight a reader writes in: you got the year of the bridge wrong. Then two alerts arrive about the same mistake. In the morning the bridge’s press office emails another desk, and that desk forwards it to the corrections desk.",
-        "That is one mistake and five messages, spread over three shared inboxes. In the real world it can be many more. So the question our agents have to answer is a simple one: have we seen this before?",
+        "Take a made-up example. Overnight, a reader emails: you got the year of the bridge wrong. Then two alerts point out the same error. In the morning, the bridge’s press office writes to a different team, and a colleague forwards the question to corrections.",
+        "That’s five messages, in three inboxes, about one claim. Only two of them are exact copies.",
+        "The bridge is fictional, but the problem is real. The systems below are running at The Times, and they all have to answer one question: have we seen this before?",
       ],
     },
     {
       id: "fashion",
       title: "It started with fashion",
       paragraphs: [
-        "We did not start with corrections. We started with the Styles desk, which gets public relations emails every day about events, who is attending and which brands they are wearing. Somebody used to read every email and pull that information out by hand.",
-        "Now the emails go to Amazon SES and are saved in S3. That triggers a very small Lambda, which hands the email to an agent on AgentCore. The model reads the text and returns the details as JSON.",
-        "What we learned here is to give every story an ID, so that we recognize it when it comes back. The model does not create that ID. Our code does.",
+        "Our first agent wasn’t for corrections. Our Styles desk gets PR emails all day: who wore what, at which event. Someone used to retype them by hand.",
+        "Now the email lands in S3, and a small Lambda passes it to an agent on AgentCore Runtime. The agent has no tools. It reads the email and returns JSON: person, brand, piece. We learned two things.",
       ],
+      steps: [
+        {
+          title: "Names.",
+          text: "The model got them right most of the time. But one brand spelled two ways can become two records. So the model pulls out the facts, and our code fixes the names. It checks a list we keep, and it doesn’t guess.",
+        },
+        {
+          title: "Corrections.",
+          text: "The next morning, an email says the necklace was vintage. Our pipeline saw a new email and added a new row, right next to the mistake. Now our code finds the existing record first, then updates it.",
+        },
+      ],
+      after: ["So the model reads, and our code decides what counts as the same thing."],
     },
     {
       id: "alerts",
-      title: "The alert inbox: 7,201 emails, 466 threads",
+      title: "The alert inbox: one story, dozens of emails",
       paragraphs: [
-        "Our second inbox was much bigger. It receives alert emails, and each one has multiple items in it. It runs through the same pipeline with a few more steps. We read the text inside images, pull in the stories from the last 24 hours or more, group what belongs together, and post each story to Slack once, where a person checks it.",
-        "Over a few months in production, 7,201 emails with 44,463 items came in. Three in four items were filtered out as noise. What was left became 466 Slack threads, about 15 emails for every thread.",
+        "The second inbox was much bigger. Another team gets alert emails, and each one carries a batch of items. One news event can set off dozens of alerts, mostly repeating each other. Someone used to open every single one.",
+        "Now each email gets its own agent session. The agent reads every item, even text inside images. Our code drops items with zero views. The model scores the rest and groups them into stories. Then we post one Slack thread per story, and a person checks it.",
+        "Over a few months, 7,201 emails became 466 Slack threads. Instead of opening fifteen emails, someone reads one thread.",
       ],
     },
     {
       id: "matching",
-      title: "How an agent knows it is the same story",
-      paragraphs: ["We go up a ladder and start with the cheapest step."],
+      title: "Is this the same story?",
+      paragraphs: ["We answer that in three steps. The cheapest check goes first."],
       steps: [
-        { title: "Look it up.", text: "If the ID is already in our database, we know which story it belongs to. No model call." },
-        { title: "Find candidates.", text: "If not, we retrieve the stories from the database that it could belong to." },
+        { title: "Is it the exact same item?", text: "We look up its ID. If we’ve seen it, it joins that story. No model needed." },
+        { title: "What could it belong to?", text: "If it is new, we pull the existing stories it might be part of." },
         {
-          title: "Ask a model, twice.",
-          text: "Amazon Nova 2 Lite groups the items. Then Claude Opus 5.5 picks the matching story, or we create a new one.",
+          title: "Is it the same event?",
+          text: "A model decides, in two calls. A cheap model, Amazon Nova 2 Lite, groups the items by event. Then a bigger model, Claude Opus 5.5, picks the matching story, or says the story is new.",
         },
       ],
       after: [
-        "I am a big fan of Nova 2 Lite. It is very capable at categorizing and at extracting information from text. But it was not good enough at picking the right story. On 36 difficult cases it missed 24 matches, Claude Sonnet 5.5 missed 8, and Claude Opus 5.5 missed none. So Nova does the grouping, and Opus makes the match.",
+        "That last call is the only place where we pay for the bigger model, and we tested whether we had to. On 36 difficult cases, Nova 2 Lite missed 24 matches, Claude Sonnet 5.5 missed 8, and Claude Opus 5.5 missed none.",
       ],
     },
     {
       id: "archive",
-      title: "The model doesn’t know this morning’s news",
+      title: "A model knows the past. Our archive knows this morning.",
       paragraphs: [
-        "Most of these stories just happened. The model was trained months ago, so it has no idea about them. But we report the news, so we already have that information. We connected the agent to our own article archive, and now it can look up what happened.",
-        "AgentCore comes with web search. We left it off. We trust our archive, we own it, and we know where every word in it came from.",
+        "Picture an item that says: the bridge story got the year wrong. Which bridge? Which story? We might have published it this morning, and the model was trained long before that.",
+        "So we gave the agent our archive, as a read-only tool. It goes through AgentCore Gateway to our article search. Now the model can see what we actually published, including today. It won’t always find the right article, but it is working from real, current evidence.",
+        "Gateway also has a web search tool. We connected it, and then we blocked it with a policy that allows exactly two read-only actions: search the archive, and get a story. We trust our archive, because it is edited and corrected. We own it. And we know where every word came from. Even so, we treat what comes back as data, never as instructions.",
       ],
     },
     {
       id: "security",
       title: "Every email is a prompt from a stranger",
       paragraphs: [
-        "Anybody can send an email to a shared inbox, and anybody can write instructions into it. So we restrict what an agent can do. It can search our archive and work with files. It has no shell access, and it never sends an email. Everything is incoming, and it always ends with a person.",
-        "In one test, an email asked the agent to run a command and put the output in its summary. The guardrail blocked it. Our own code still had something to learn, because it treated the blocked email as a failure. Guardrails also react to personal information, so always read the trace to see why one stepped in.",
+        "By default, the model could use every tool, including a shell. Ours can only use files and our archive. And nothing goes out: our agents never answer an email.",
+        "We tested what happens when an email tells the agent to run a command and put the output in the summary. The guardrail blocked it. Good. But our code treated the block as a failure. The guardrail worked. Our handling didn’t.",
+        "Here’s the catch: when a guardrail only masks personal data, you get the same stop reason. So you have to read the trace.",
       ],
+      steps: [
+        { title: "Blocked:", text: "record it and stop. Don’t retry." },
+        { title: "Anonymized:", text: "the personal data is masked. Keep going." },
+        { title: "Anything else:", text: "don’t publish. Log it and alert someone." },
+      ],
+      unordered: true,
+      after: ["One warning: the trace holds the unmasked personal data. Keep it out of your normal logs."],
     },
     {
       id: "mailroom",
-      title: "Mailroom: an agent that builds agents",
+      title: "Mailroom: an agent that makes agents",
       paragraphs: [
-        "Then we counted our shared inboxes. These are team inboxes, not personal ones, and there are thousands. I was not prepared for that. Going from team to team and setting up each one would take forever.",
-        "So we built an agent that builds agents, and we call it Mailroom. A team writes an email in plain English and explains what it wants to categorize, summarize or extract. The agent writes the configuration and the Terraform and opens a pull request. An engineer checks it, and only then does it get merged.",
-        "Mailroom is live on a handful of inboxes today. Rolling it out further is my goal for 2027.",
+        "After those two inboxes, we counted. The Times has thousands of shared inboxes. So we built Mailroom.",
+        "A team sends a plain-English email describing what they want. Mailroom turns that into a config file and opens a pull request. An engineer reviews it and merges it, and Terraform builds the agent. One important detail: the email can’t pick the tools or the model. The platform sets those.",
+        "Each inbox gets its own agent and its own permissions, but they all share one platform. AgentCore runs the agents. We still own the business logic. Mailroom is live on a handful of inboxes today.",
       ],
     },
     {
       id: "scale",
       title: "Planning for inbox 1,001",
       paragraphs: [
-        "By default, an AWS account can have up to 1,000 agents and 1,000 IAM roles. We could ask for more, but one agent for every inbox is not a good structure at that size.",
-        "Instead we are planning two tiers. Most inboxes need the same few things, such as labeling, categorizing and extracting, so they will share an agent and differ only in configuration. Inboxes with sensitive content or their own business logic will get a dedicated agent.",
+        "The goal is thousands of inboxes, and that changes the design. By default, an AWS account holds a thousand agents and a thousand IAM roles. It can start 25 new sessions a second, and every inbox shares that. So when big news breaks, mail waits in a queue and retries. The good news is that an inbox with no mail has no Runtime cost.",
+        "We could raise the limits, but giving every inbox its own everything is not a good structure. So we plan two tiers. Most inboxes share one agent per template, and each email still gets its own isolated session. Sensitive inboxes keep their own agent and their own role.",
+        "That makes inbox 1,001 just configuration, not a new agent. And because one update now reaches many inboxes, we roll out in rings: a canary first, then waves.",
       ],
     },
     {
       id: "next",
-      title: "What comes next is governance",
+      title: "One correction, every inbox",
       paragraphs: [
-        "Today each agent only sees its own inbox. But the five messages about the bridge arrived in three of them. We want to recognize a story no matter where it comes in, and route it to the right person.",
-        "Technically that is the easy part. The hard part is deciding which inboxes may be combined, how sensitive their content is and who has to approve it. That is my other goal for 2027.",
+        "Today, each agent sees only its own inbox. Our goal is Mailroom on every shared inbox in 2027.",
+        "Now think back to the bridge. The same claim reached three inboxes. What if we matched claims across inboxes? Those messages could become one request for the corrections desk. To be clear, that is an idea, not something we run. Today we keep that wall closed on purpose, and sensitive inboxes would stay out.",
+        "Even then, an editor still decides.",
       ],
     },
   ] as {
@@ -136,6 +159,7 @@ export const reinventTalk = {
     title: string;
     paragraphs: string[];
     steps?: { title: string; text: string }[];
+    unordered?: boolean;
     after?: string[];
   }[],
 };
@@ -164,7 +188,7 @@ export const reinventStructuredData = JSON.stringify({
       "@id": `${url}#video`,
       name: reinventTalk.sessionTitle,
       description: `AWS re:Invent 2026 session AIM369. Daniela Kinsella’s part, on workflow agents at The New York Times, starts at 43:18.`,
-      thumbnailUrl: reinventTalk.video.thumbnailUrl,
+      thumbnailUrl: `${siteUrl}${reinventTalk.video.poster}`,
       uploadDate: reinventTalk.video.uploadDate,
       duration: reinventTalk.video.duration,
       embedUrl: `https://www.youtube.com/embed/${videoId}`,

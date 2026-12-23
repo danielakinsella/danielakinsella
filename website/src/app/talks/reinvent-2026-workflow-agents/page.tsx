@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
+import TalkVideo from "@/components/TalkVideo";
 import { reinventStructuredData, reinventTalk as talk } from "@/content/reinvent-talk";
 import { bookingHref } from "@/content/site";
 
@@ -40,17 +41,12 @@ export default function ReinventTalkPage() {
             <p className="mt-8 text-lg md:text-xl text-muted font-medium leading-relaxed max-w-2xl">{talk.intro}</p>
 
             <div className="mt-12 grid lg:grid-cols-[1.9fr_1fr] gap-8 lg:gap-12 items-start">
-              <div className="relative aspect-video bg-panel rounded-sm overflow-hidden">
-                <iframe
-                  src={talk.video.embedUrl}
-                  title={`Video: ${talk.sessionTitle}`}
-                  loading="lazy"
-                  allow="encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  className="absolute inset-0 w-full h-full"
-                />
-              </div>
+              <TalkVideo
+                watchHref={talk.video.watchHref}
+                embedUrl={talk.video.embedUrl}
+                poster={talk.video.poster}
+                title={talk.sessionTitle}
+              />
               <div>
                 <dl className="border-t border-white/15">
                   {talk.facts.map((f) => (
@@ -111,7 +107,9 @@ export default function ReinventTalkPage() {
             <h2 id="writeup-heading" className="text-3xl sm:text-4xl md:text-5xl font-black leading-[1.08] tracking-tight mb-12">
               The talk, written down
             </h2>
-            {talk.sections.map((s) => (
+            {talk.sections.map((s) => {
+              const List = s.unordered ? "ul" : "ol";
+              return (
               <section
                 key={s.id}
                 id={s.id}
@@ -126,25 +124,26 @@ export default function ReinventTalkPage() {
                     <p key={p}>{p}</p>
                   ))}
                   {s.steps && (
-                    <ol className="space-y-4">
+                    <List className="space-y-4">
                       {s.steps.map((step, i) => (
                         <li key={step.title} className="flex gap-4">
-                          <span aria-hidden="true" className="font-black text-accent">
-                            {i + 1}
+                          <span aria-hidden="true" className="w-3 shrink-0 font-black text-accent">
+                            {s.unordered ? "•" : i + 1}
                           </span>
                           <span>
                             <strong className="font-black text-white">{step.title}</strong> {step.text}
                           </span>
                         </li>
                       ))}
-                    </ol>
+                    </List>
                   )}
                   {s.after?.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
               </section>
-            ))}
+              );
+            })}
           </div>
         </article>
 
