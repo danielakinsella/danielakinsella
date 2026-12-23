@@ -51,6 +51,9 @@ export const reinventTalk = {
   sections: [
     {
       id: "problem",
+      slides: [
+        { number: 1, alt: "Slide “Have we seen this before?”: a made-up example of five messages arriving overnight in three shared inboxes, all saying that the Harbor Bridge opened in 1999, not 1998." },
+      ],
       title: "Five messages, three inboxes, one claim",
       paragraphs: [
         "Take a made-up example. Overnight, a reader emails: you got the year of the bridge wrong. Then two alerts point out the same error. In the morning, the bridge’s press office writes to a different team, and a colleague forwards the question to corrections.",
@@ -60,6 +63,9 @@ export const reinventTalk = {
     },
     {
       id: "fashion",
+      slides: [
+        { number: 2, alt: "Slide “It started with fashion”: a PR email goes from Amazon S3 through AWS Lambda to a Strands agent on AgentCore Runtime with Amazon Nova 2 Lite, then code applies the canonical names and stores each credit in Amazon DynamoDB. All names are fictional." },
+      ],
       title: "It started with fashion",
       paragraphs: [
         "Our first agent wasn’t for corrections. Our Styles desk gets PR emails all day: who wore what, at which event. Someone used to retype them by hand.",
@@ -79,6 +85,9 @@ export const reinventTalk = {
     },
     {
       id: "alerts",
+      slides: [
+        { number: 3, alt: "Slide “The alert inbox: one story, dozens of emails”: the pipeline from alert email through Amazon SES, S3, Lambda and AgentCore Runtime to one Slack thread per story. 7,201 emails with 44,463 items, 3 in 4 items filtered, 466 Slack threads." },
+      ],
       title: "The alert inbox: one story, dozens of emails",
       paragraphs: [
         "The second inbox was much bigger. Another team gets alert emails, and each one carries a batch of items. One news event can set off dozens of alerts, mostly repeating each other. Someone used to open every single one.",
@@ -88,6 +97,9 @@ export const reinventTalk = {
     },
     {
       id: "matching",
+      slides: [
+        { number: 4, alt: "Slide “Is this the same story?”: a ladder with the cheapest step at the bottom. A lookup by item ID, retrieval of candidate stories, then two model calls. Missed matches on 36 difficult cases: Opus 5.5 none, Sonnet 5.5 eight, Nova 2 Lite 24." },
+      ],
       title: "Is this the same story?",
       paragraphs: ["We answer that in three steps. The cheapest check goes first."],
       steps: [
@@ -104,6 +116,10 @@ export const reinventTalk = {
     },
     {
       id: "archive",
+      slides: [
+        { number: 5, alt: "Slide “The model is behind the news”: an item goes through one search_archive tool on AgentCore Gateway, which returns headline, date and text that are newer than the model." },
+        { number: 6, alt: "Slide “Our archive, not the web”: a policy that permits only two read-only actions, search_archive and get_story, while the web search tool is switched off." },
+      ],
       title: "A model knows the past. Our archive knows this morning.",
       paragraphs: [
         "Picture an item that says: the bridge story got the year wrong. Which bridge? Which story? We might have published it this morning, and the model was trained long before that.",
@@ -113,6 +129,10 @@ export const reinventTalk = {
     },
     {
       id: "security",
+      slides: [
+        { number: 10, alt: "Slide “The defaults we changed”: memory disabled, network in a VPC, only file operations and archive search with no shell, 5 iterations and 60 seconds per invocation, 60-second idle session, and a guardrail with prompt attack on high and personal data anonymized." },
+        { number: 11, alt: "Slide “Every email is a prompt from a stranger”: a test email tells the agent to run ls -la and put the output in the summary. The guardrail blocked it, and the code treated the block as a failure." },
+      ],
       title: "Every email is a prompt from a stranger",
       paragraphs: [
         "By default, the model could use every tool, including a shell. Ours can only use files and our archive. And nothing goes out: our agents never answer an email.",
@@ -129,6 +149,10 @@ export const reinventTalk = {
     },
     {
       id: "mailroom",
+      slides: [
+        { number: 7, alt: "Slide “Then we counted the inboxes”: a plain-English email goes to the provisioner, which opens a pull request. An engineer merges it and Terraform builds the agent. The platform sets the tools, the requester and the model." },
+        { number: 8, alt: "Slide “One agent per inbox, one shared platform”: each inbox has its own harness, endpoint, IAM role and mail route. Gateway, Identity, the mail pipeline, guardrail configuration and pull request checks are shared." },
+      ],
       title: "Mailroom: an agent that makes agents",
       paragraphs: [
         "After those two inboxes, we counted. The Times has thousands of shared inboxes. So we built Mailroom.",
@@ -138,6 +162,9 @@ export const reinventTalk = {
     },
     {
       id: "scale",
+      slides: [
+        { number: 9, alt: "Slide “Planning for inbox 1,001”: limits of 1,000 agents per account and 25 new sessions per second, and $0 Runtime cost with no mail. Standard inboxes share one harness per template, sensitive inboxes get their own." },
+      ],
       title: "Planning for inbox 1,001",
       paragraphs: [
         "The goal is thousands of inboxes, and that changes the design. By default, an AWS account holds a thousand agents and a thousand IAM roles. It can start 25 new sessions a second, and every inbox shares that. So when big news breaks, mail waits in a queue and retries. The good news is that an inbox with no mail has no Runtime cost.",
@@ -147,6 +174,10 @@ export const reinventTalk = {
     },
     {
       id: "next",
+      slides: [
+        { number: 12, alt: "Slide “One correction, every inbox”: today each agent sees only its own inbox, the 2027 goal is Mailroom on every shared inbox, and matching one claim across inboxes is an illustrative idea." },
+        { number: 13, alt: "Slide “Back to the bridge”: five messages become one request to the corrections desk. A key recognizes an exact repeat, a model matches related reports, and a person decides the correction." },
+      ],
       title: "One correction, every inbox",
       paragraphs: [
         "Today, each agent sees only its own inbox. Our goal is Mailroom on every shared inbox in 2027.",
@@ -156,6 +187,7 @@ export const reinventTalk = {
     },
   ] as {
     id: string;
+    slides: { number: number; alt: string }[];
     title: string;
     paragraphs: string[];
     steps?: { title: string; text: string }[];

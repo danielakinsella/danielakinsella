@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import TalkVideo from "@/components/TalkVideo";
@@ -107,6 +108,9 @@ export default function ReinventTalkPage() {
             <h2 id="writeup-heading" className="text-3xl sm:text-4xl md:text-5xl font-black leading-[1.08] tracking-tight mb-12">
               The talk, written down
             </h2>
+            <p className="-mt-6 mb-12 text-lg text-muted font-medium leading-relaxed max-w-2xl">
+              With all the slides. Select a slide to open it in full size.
+            </p>
             {talk.sections.map((s) => {
               const List = s.unordered ? "ul" : "ol";
               return (
@@ -140,6 +144,21 @@ export default function ReinventTalkPage() {
                   {s.after?.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
+                  {s.slides.map((slide) => {
+                    const src = `/images/reinvent-slides/slide-${String(slide.number).padStart(2, "0")}.webp`;
+                    return (
+                      <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="block pt-3">
+                        <Image
+                          src={src}
+                          alt={slide.alt}
+                          width={1920}
+                          height={1080}
+                          sizes="(max-width: 768px) 90vw, 672px"
+                          className="w-full h-auto rounded-sm border border-white/15 hover:border-accent transition-colors"
+                        />
+                      </a>
+                    );
+                  })}
                 </div>
               </section>
               );
