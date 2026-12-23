@@ -42,7 +42,7 @@ ${list([`For: ${keynote.audience}`, `Takeaway: ${keynote.takeaway}`, `Last given
 
 ## Other talks and workshops
 
-${list(talks.map((t) => `${t.title}: ${t.subtitle} (${t.format}). ${t.text} For: ${t.audience}.`))}
+${list(talks.map((t) => `${t.title}${/[?!]$/.test(t.title) ? "" : ":"} ${t.subtitle} (${t.format}). ${t.text} For: ${t.audience}.`))}
 
 ## Recent talks
 

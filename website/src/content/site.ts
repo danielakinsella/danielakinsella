@@ -58,11 +58,11 @@ export const keynote = {
 export const talks = [
   {
     format: "Talk",
-    title: "Make it grown-up",
-    subtitle: "From a personal GitHub repo to a governed production system",
+    title: "Why is everyone still so busy?",
+    subtitle: "How enterprise teams actually get more done with AI agents",
     text:
-      "The tool somebody built on a Friday now runs every morning, and other people depend on it. I cover how to decide when a personal-use agent has to become an enterprise system, and what it needs by then: guardrails, staging, observability, cost governance and a named owner.",
-    audience: "Engineering leaders and platform teams",
+      "Everyone has AI tools now, and everyone is still busy. I cover how to find the work worth handing to an agent, how to help people actually use it, and how to tell whether it gave them time back.",
+    audience: "Business, operations and technology leaders",
   },
   {
     format: "Live demo",
@@ -77,7 +77,7 @@ export const talks = [
     title: "Modernizing 20-year-old systems with coding agents",
     subtitle: "Zero production downtime, about six months",
     text:
-      "How we replaced undocumented print production systems, including a third-party planner we had to reverse-engineer without source access, and how coding agents cut the timeline nearly in half.",
+      "How we replaced undocumented print production systems, including a third-party planner we had to reverse-engineer without source access, and how coding agents helped us do it.",
     audience: "Teams sitting on legacy systems nobody wants to touch",
   },
   {
@@ -152,13 +152,13 @@ export const work = [
     result: "Four teams in six months",
     title: "Email-to-data platform",
     text:
-      "I founded the platform on AWS Bedrock and AgentCore. One workflow surfaced 21% more items than the manual process.",
+      "I founded the platform, which turns emails into structured data, on AWS Bedrock and AgentCore.",
   },
   {
     result: "Zero production disruption",
     title: "Replacing 20-year-old print systems",
     text:
-      "I led three major replacements of undocumented systems behind the nightly print run, delivered in parallel. For one, a third-party planner, I reverse-engineered the behavior with no source access, defined the architecture and wrote much of the code. Coding agents cut that timeline nearly in half, to about six months.",
+      "I led three major replacements of undocumented systems behind the nightly print run, delivered in parallel. For one, a third-party planner, I reverse-engineered the behavior with no source access, defined the architecture and wrote much of the code. With coding agents, it took about six months.",
   },
   {
     result: "600+ engineers reached",
@@ -202,7 +202,7 @@ export const career = [
 ];
 
 export const shortBio =
-  "Daniela Kinsella is Principal Engineer, AI Enablement, at The New York Times, where she works on AI automation and agentic systems. She builds the platforms and standards that turn AI experiments into secure, observable production systems, and co-designed agentic engineering training that has reached more than 600 engineers. She has 27 years of software engineering experience and speaks about how AI is changing who builds software.";
+  "Daniela Kinsella is a Principal Engineer on the AI enablement team at The New York Times. The team runs AI systems for employees, trains people to use them, and builds agents that take over recurring business work. She helped design agentic engineering training that has reached more than 600 engineers. In 27 years in software she has also run a web agency in Berlin and co-founded a facial-recognition startup in New York. She speaks in English and German.";
 
 export const familyPhotos = [
   { src: "/images/family/with-dog.jpg", alt: "Daniela Kinsella outdoors with a curly brown dog" },
