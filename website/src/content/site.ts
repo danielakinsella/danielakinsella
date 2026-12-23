@@ -77,7 +77,7 @@ export const talks = [
     title: "Modernizing 20-year-old systems with coding agents",
     subtitle: "Zero production downtime, about six months",
     text:
-      "How we replaced undocumented print production systems, including a third-party planner we had to reverse-engineer without source access, and how coding agents cut the timeline nearly in half.",
+      "How we replaced undocumented print production systems, including a third-party planner we had to reverse-engineer without source access, and how coding agents helped us do it.",
     audience: "Teams sitting on legacy systems nobody wants to touch",
   },
   {
@@ -152,13 +152,13 @@ export const work = [
     result: "Four teams in six months",
     title: "Email-to-data platform",
     text:
-      "I founded the platform on AWS Bedrock and AgentCore. One workflow surfaced 21% more items than the manual process.",
+      "I founded the platform, which turns emails into structured data, on AWS Bedrock and AgentCore.",
   },
   {
     result: "Zero production disruption",
     title: "Replacing 20-year-old print systems",
     text:
-      "I led three major replacements of undocumented systems behind the nightly print run, delivered in parallel. For one, a third-party planner, I reverse-engineered the behavior with no source access, defined the architecture and wrote much of the code. Coding agents cut that timeline nearly in half, to about six months.",
+      "I led three major replacements of undocumented systems behind the nightly print run, delivered in parallel. For one, a third-party planner, I reverse-engineered the behavior with no source access, defined the architecture and wrote much of the code. With coding agents, it took about six months.",
   },
   {
     result: "600+ engineers reached",
