@@ -1,3 +1,4 @@
+import { reinventTalk } from "@/content/reinvent-talk";
 import {
   appearances,
   career,
@@ -50,6 +51,10 @@ ${list(
     (a) => `${a.title}. ${a.format}, ${a.event}, ${a.date}.${a.videoHref ? ` [Watch the recording](${a.videoHref})` : ""}`,
   ),
 )}
+
+## Talk write-ups
+
+- [${reinventTalk.headline} ${reinventTalk.subhead}](${siteUrl}${reinventTalk.path}): ${reinventTalk.metaDescription}
 
 ## Work at The New York Times
 

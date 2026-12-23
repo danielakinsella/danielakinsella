@@ -1,0 +1,1 @@
+Daniela Kinsella on stage at AWS re:Invent, presenting “Automate your business processes with workflow agents on AgentCore”

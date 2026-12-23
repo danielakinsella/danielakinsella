@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import Header from "@/components/Header";
+import { reinventTalk } from "@/content/reinvent-talk";
 import {
   appearances,
   bookingHref,
@@ -183,7 +185,7 @@ export default function Home() {
                 session is on YouTube, and my part starts at 43:18.
               </p>
             </div>
-            <div className="md:justify-self-end">
+            <div className="md:justify-self-end flex flex-wrap md:flex-col items-start gap-4">
               <a
                 href={reinventVideoHref}
                 target="_blank"
@@ -195,6 +197,12 @@ export default function Home() {
                 </svg>
                 Watch my part
               </a>
+              <Link
+                href={reinventTalk.path}
+                className="inline-flex items-center px-6 py-3 rounded-full border-2 border-white/25 text-white font-bold hover:border-accent hover:text-accent transition-colors"
+              >
+                Read the talk
+              </Link>
             </div>
           </article>
 
